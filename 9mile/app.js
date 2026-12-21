@@ -14,8 +14,8 @@ function hours() {
   const late = h < last[1] - 24;
   const say = late ? `Open until ${clock(last[1])}` : h < today[0] ? `Opens at ${clock(today[0])}` : h < today[1] ? `Open until ${clock(today[1])}` : 'Closed for today';
   $$('[data-open]').forEach(n => { n.textContent = say; });
-  $$('#hours tr').forEach(r => r.classList.toggle('today', +r.dataset.d === (late ? prev.getUTCDay() : dow)));
-  const row = $(`#hours tr[data-d="${dow}"] td`);
+  $$('#hours div').forEach(r => r.classList.toggle('today', +r.dataset.d === (late ? prev.getUTCDay() : dow)));
+  const row = $(`#hours [data-d="${dow}"] dd`);
   if (X[key]) row.textContent = `${clock(X[key][0])} to ${clock(X[key][1])}`;
   if (key > '2026-12-25') ['#xmas', '#hol'].forEach(s => $(s)?.remove());
 }
