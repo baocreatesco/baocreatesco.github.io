@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>9 Mile Jamaican, a website concept by baocreates</title>
+<meta name="description" content="A design concept by baocreates for 9 Mile, a Jamaican restaurant at 1334 Bloor St W in Toronto. This is not the official website.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#a3192b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="9 Mile Jamaican, a website concept by baocreates">
+<meta property="og:description" content="A free design concept. Not the official 9 Mile website.">
+<meta property="og:url" content="https://baocreatesco.github.io/9mile/">
+<meta property="og:image" content="https://baocreatesco.github.io/9mile/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sauce poured over an open patty beside the words Nine miles of flavour. Website concept by baocreates.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/bagel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/pour.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className='js'</script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#menu">Skip to the menu</a>
+<aside class="note" aria-label="About this page">Concept by <a href="https://baocreatesco.github.io/?s=9mile">baocreates</a>. Not the official 9&nbsp;Mile website.</aside>
+<header class="top"><div class="in">
+ <a class="mark" href="#top">9 Mile <small>concept</small></a>
+ <nav aria-label="Main"><a href="#patties">Patties</a><a href="#menu">Menu</a><a href="#catering">Catering</a><a href="#visit">Hours and address</a></nav>
+ <span class="st" data-open></span>
+ <a class="btn" href="tel:+14378805312">Call to order</a>
+</div></header>
+
+<main>
+<section class="hero" id="top">
+ <div class="hero-tx">
+  <h1>Nine <br class="bw">miles <br class="bn">of <br class="bw">flavour</h1>
+  <p class="where">Family-owned Jamaican kitchen at 1334&nbsp;Bloor&nbsp;St&nbsp;W, Toronto.</p>
+  <p class="st" data-open></p>
+  <div class="acts"><a class="btn" href="tel:+14378805312">Call (437) 880-5312</a><a class="btn line" href="#menu">See the menu</a></div>
+ </div>
+ <div class="pour">
+  <video id="pour" muted loop playsinline preload="auto" width="600" height="726" poster="assets/pour.webp" aria-label="House sauce poured over a patty stuffed with jerk chicken, then fried plantain on top"><source src="assets/pour.mp4" type="video/mp4"></video>
+  <button class="pp" id="pp" type="button" hidden>Pause video</button>
+ </div>
+</section>
+
+<section class="m1" id="patties" aria-labelledby="h-m1">
+ <div class="rig" id="rig"><div class="stage" id="stage">
+  <div class="m1-tx"><h2 id="h-m1"><span class="stone">Mile <b>1</b></span> <span>Stuffed patties</span></h2><p>A Jamaican patty, split open and stuffed with a whole meal.</p></div>
+  <div class="view"><canvas id="build" role="img" aria-label="A golden patty is opened, then filled with mac and cheese, oxtail and fried plantain"></canvas><noscript><img src="assets/seq/41.webp" width="600" height="914" alt="Open patty filled with mac and cheese, oxtail and fried plantain"></noscript></div>
+  <div class="side">
+   <p class="hint" id="hint">Scroll to fill it</p>
+   <ol class="tower" id="tower" reversed aria-live="polite">
+    <li class="lid" id="lid">The OMC</li>
+    <li class="ly plantain">Plantain</li><li class="ly oxtail">Oxtail</li><li class="ly mac">Mac &amp; cheese</li><li class="ly patty">Patty</li>
+   </ol>
+  </div>
+  <fieldset class="pick" id="pick"><legend>Pick a patty</legend>
+   <label><input type="radio" name="p" value="OG"><span>OG</span></label>
+   <label><input type="radio" name="p" value="JMC"><span>JMC</span></label>
+   <label><input type="radio" name="p" value="OMC" checked><span>OMC</span></label>
+   <label><input type="radio" name="p" value="Callaloo"><span>Callaloo</span></label>
+   <label><input type="radio" name="p" value="Ackee"><span>Ackee</span></label>
+  </fieldset>
+ </div></div>
+</section>
+
+<section class="road" id="road" aria-labelledby="h-road">
+ <div class="far" id="far" aria-hidden="true"></div>
+ <div class="in road-top"><div><h2 id="h-road">Eight more miles</h2><p>Follow the road to the door on Bloor Street.</p></div>
+  <div class="arrows"><button type="button" data-go="-1" aria-label="Back one mile"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-go="1" aria-label="Forward one mile"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9.5 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+ <div class="lane" id="lane" tabindex="0" role="region" aria-label="Dishes from mile 2 to mile 9">
+  <div class="track" id="track"><div class="land" id="land" aria-hidden="true"></div>
+  <ol class="stops" start="2">
+   <li class="stop"><div class="sign"><img src="assets/oxtail.webp" width="600" height="660" loading="lazy" decoding="async" draggable="false" alt="Oxtail in dark gravy with mac and cheese, fried plantain, rice and cucumber"><div class="plate"><h3>Oxtail</h3><p>Simmered with onions, garlic and scotch bonnet.</p></div><p class="cost">$29.79</p></div><span class="stone">Mile <b>2</b></span></li>
+   <li class="stop"><div class="sign"><img src="assets/jerk.webp" width="600" height="660" loading="lazy" decoding="async" draggable="false" alt="Jerk chicken glazed in sauce over rice, with cucumber"><div class="plate"><h3>Jerk chicken</h3><p>Seasoned with the 9&nbsp;Mile jerk blend.</p></div><p class="cost">$16.99</p></div><span class="stone">Mile <b>3</b></span></li>
+   <li class="stop"><div class="sign"><img src="assets/goat.webp" width="600" height="660" loading="lazy" decoding="async" draggable="false" alt="Curry goat with mac and cheese, plantain and cucumber"><div class="plate"><h3>Curry goat</h3><p>With rice and peas, white rice, or pasta with vegetables.</p></div><p class="cost">$19.79</p></div><span class="stone">Mile <b>4</b></span></li>
+   <li class="stop"><div class="sign"><img src="assets/momo.webp" width="600" height="660" loading="lazy" decoding="async" draggable="false" alt="A steamed dumpling dipped in curry sauce"><div class="plate"><h3>Jahmomos</h3><p>Steamed dumplings with jerk chicken, curry goat or oxtail.</p></div><p class="cost">From $11.99</p></div><span class="stone">Mile <b>5</b></span></li>
+   <li class="stop"><div class="sign"><img src="assets/mac.webp" width="600" height="660" loading="lazy" decoding="async" draggable="false" alt="A spoon of mac and cheese with curry goat"><div class="plate"><h3>Loaded mac</h3><p>Mac and cheese loaded with oxtail or curry goat.</p></div><p class="cost">With oxtail, $27.99</p></div><span class="stone">Mile <b>6</b></span></li>
+   <li class="stop"><div class="sign"><img src="assets/lasagna.webp" width="600" height="660" loading="lazy" decoding="async" draggable="false" alt="A slice of cheesy oxtail and plantain lasagna lifted from its tray"><div class="plate"><h3>Plantain lasagna</h3><p>With oxtail. When it’s gone, it’s gone.</p></div><p class="cost">Thursday to Sunday</p></div><span class="stone">Mile <b>7</b></span></li>
+   <li class="stop"><div class="sign"><img src="assets/plates.webp" width="700" height="770" loading="lazy" decoding="async" draggable="false" alt="Two open takeout boxes with oxtail, mac and cheese, plantain and rice"><div class="plate"><h3>Platters</h3><p>Yawwdie, 9Mile Chicken and Oxtail Papi.</p></div><p class="cost">$31.99 to $37.99</p></div><span class="stone">Mile <b>8</b></span></li>
+   <li class="stop end"><div class="sign"><img src="assets/door.webp" width="504" height="874" loading="lazy" decoding="async" draggable="false" alt="The lit red and yellow 9 Mile sign above the door at night, with an open sign in the window"><div class="plate"><h3>1334 Bloor St W</h3><p>You made it. Just west of Lansdowne Avenue.</p></div><a class="cost" href="https://www.google.com/maps/search/?api=1&amp;query=9+Mile+Jamaican+and+International+Cuisine+1334+Bloor+St+W+Toronto" target="_blank" rel="noopener">Get directions</a></div><span class="stone">Mile <b>9</b></span></li>
+  </ol></div>
+ </div>
+ <div class="wheel" id="wheel" aria-hidden="true"><i></i><svg viewBox="0 0 400 400" role="presentation"><path d="M395.0 200.0L392.4 205.6L387.2 210.9L384.3 216.1L386.2 221.8L390.5 227.9L392.0 233.9L388.5 238.9L382.4 243.2L378.7 247.9L379.6 253.8L382.7 260.5L383.2 266.7L378.9 271.1L372.2 274.3L367.7 278.2L367.6 284.1L369.4 291.4L368.9 297.5L363.8 301.1L356.7 303.0L351.5 306.1L350.4 312.0L351.0 319.4L349.4 325.3L343.8 328.0L336.4 328.7L330.8 330.8L328.7 336.4L328.0 343.8L325.3 349.4L319.4 351.0L312.0 350.4L306.1 351.5L303.0 356.7L301.1 363.8L297.5 368.9L291.4 369.4L284.1 367.6L278.2 367.7L274.3 372.2L271.1 378.9L266.7 383.2L260.5 382.7L253.8 379.6L247.9 378.7L243.2 382.4L238.9 388.5L233.9 392.0L227.9 390.5L221.8 386.2L216.1 384.3L210.9 387.2L205.6 392.4L200.0 395.0L194.4 392.4L189.1 387.2L183.9 384.3L178.2 386.2L172.1 390.5L166.1 392.0L161.1 388.5L156.8 382.4L152.1 378.7L146.2 379.6L139.5 382.7L133.3 383.2L128.9 378.9L125.7 372.2L121.8 367.7L115.9 367.6L108.6 369.4L102.5 368.9L98.9 363.8L97.0 356.7L93.9 351.5L88.0 350.4L80.6 351.0L74.7 349.4L72.0 343.8L71.3 336.4L69.2 330.8L63.6 328.7L56.2 328.0L50.6 325.3L49.0 319.4L49.6 312.0L48.5 306.1L43.3 303.0L36.2 301.1L31.1 297.5L30.6 291.4L32.4 284.1L32.3 278.2L27.8 274.3L21.1 271.1L16.8 266.7L17.3 260.5L20.4 253.8L21.3 247.9L17.6 243.2L11.5 238.9L8.0 233.9L9.5 227.9L13.8 221.8L15.7 216.1L12.8 210.9L7.6 205.6L5.0 200.0L7.6 194.4L12.8 189.1L15.7 183.9L13.8 178.2L9.5 172.1L8.0 166.1L11.5 161.1L17.6 156.8L21.3 152.1L20.4 146.2L17.3 139.5L16.8 133.3L21.1 128.9L27.8 125.7L32.3 121.8L32.4 115.9L30.6 108.6L31.1 102.5L36.2 98.9L43.3 97.0L48.5 93.9L49.6 88.0L49.0 80.6L50.6 74.7L56.2 72.0L63.6 71.3L69.2 69.2L71.3 63.6L72.0 56.2L74.7 50.6L80.6 49.0L88.0 49.6L93.9 48.5L97.0 43.3L98.9 36.2L102.5 31.1L108.6 30.6L115.9 32.4L121.8 32.3L125.7 27.8L128.9 21.1L133.3 16.8L139.5 17.3L146.2 20.4L152.1 21.3L156.8 17.6L161.1 11.5L166.1 8.0L172.1 9.5L178.2 13.8L183.9 15.7L189.1 12.8L194.4 7.6L200.0 5.0L205.6 7.6L210.9 12.8L216.1 15.7L221.8 13.8L227.9 9.5L233.9 8.0L238.9 11.5L243.2 17.6L247.9 21.3L253.8 20.4L260.5 17.3L266.7 16.8L271.1 21.1L274.3 27.8L278.2 32.3L284.1 32.4L291.4 30.6L297.5 31.1L301.1 36.2L303.0 43.3L306.1 48.5L312.0 49.6L319.4 49.0L325.3 50.6L328.0 56.2L328.7 63.6L330.8 69.2L336.4 71.3L343.8 72.0L349.4 74.7L351.0 80.6L350.4 88.0L351.5 93.9L356.7 97.0L363.8 98.9L368.9 102.5L369.4 108.6L367.6 115.9L367.7 121.8L372.2 125.7L378.9 128.9L383.2 133.3L382.7 139.5L379.6 146.2L378.7 152.1L382.4 156.8L388.5 161.1L392.0 166.1L390.5 172.1L386.2 178.2L384.3 183.9L387.2 189.1L392.4 194.4Z" fill="#f2981c"/><circle cx="200" cy="200" r="152" fill="#ffb02e"/><g stroke="#b9620b" stroke-width="7" stroke-linecap="round"><path d="M359 214L383 216"/><path d="M355 241L378 248"/><path d="M345 268L367 278"/><path d="M331 292L351 306"/><path d="M313 313L330 330"/><path d="M292 331L306 351"/><path d="M268 345L278 367"/><path d="M241 355L248 378"/><path d="M214 359L216 383"/><path d="M186 359L184 383"/><path d="M159 355L152 378"/><path d="M132 345L122 367"/><path d="M108 331L94 351"/><path d="M87 313L70 330"/><path d="M69 292L49 306"/><path d="M55 268L33 278"/><path d="M45 241L22 248"/><path d="M41 214L17 216"/><path d="M41 186L17 184"/><path d="M45 159L22 152"/><path d="M55 132L33 122"/><path d="M69 108L49 94"/><path d="M87 87L70 70"/><path d="M108 69L94 49"/><path d="M132 55L122 33"/><path d="M159 45L152 22"/><path d="M186 41L184 17"/><path d="M214 41L216 17"/><path d="M241 45L248 22"/><path d="M268 55L278 33"/><path d="M292 69L306 49"/><path d="M313 87L330 70"/><path d="M331 108L351 94"/><path d="M345 132L367 122"/><path d="M355 159L378 152"/><path d="M359 186L383 184"/></g><g stroke="#b9620b" stroke-width="13" stroke-linecap="round"><path d="M150 176v52M200 164v62M250 180v48"/></g><g fill="#d97c10"><circle cx="118" cy="142" r="8"/><circle cx="286" cy="118" r="6"/><circle cx="262" cy="278" r="9"/><circle cx="140" cy="284" r="6"/><circle cx="206" cy="306" r="5"/></g></svg></div>
+ 
+</section>
+
+<section class="menu" id="menu" aria-labelledby="h-menu"><div class="in">
+ <div class="board">
+  <h2 id="h-menu" class="chalk">Today’s menu</h2>
+  <p class="lunch"><b>Weekday lunch</b> Jerk or fried chicken, $10.99. Monday to Thursday, 11&nbsp;am to 3&nbsp;pm.</p>
+  <div class="cols" id="cols">
+   <details class="grp" open style="--c:var(--pink)"><summary><h3 class="chalk">Stuffed patties</h3></summary><ul><li><span>OG<small>Jerk chicken, plantain and house sauce.</small></span><b>$11.99</b></li><li><span>JMC<small>Jerk chicken, mac and cheese, plantain and house sauce.</small></span><b>$13.75</b></li><li><span>OMC<small>Oxtail, mac and cheese, plantain.</small></span></li><li><span>GMC<small>Curry goat, mac and cheese, plantain.</small></span></li><li><span>Deluxe<small>Curry goat, jerk chicken, mac and cheese, plantain.</small></span></li><li><span>Triple OG</span></li><li><span>Callaloo<small>Callaloo and plantain in a vegetable patty.</small></span></li><li><span>Ackee and saltfish<small>With plantain, while supplies last.</small></span></li></ul><p class="ask">No price here? Ask at the counter.</p></details>
+   <details class="grp" open style="--c:var(--orange)"><summary><h3 class="chalk">Jahmomos</h3><small>Steamed dumplings</small></summary><ul><li><span>Jerk chicken</span><b>$11.99</b></li><li><span>Curry goat</span><b>$13.99</b></li><li><span>Oxtail</span><b>$15.50</b></li></ul></details>
+   <details class="grp" open style="--c:var(--yellow)"><summary><h3 class="chalk">Meals</h3></summary><ul><li><span>Oxtail<small>Simmered with onions, garlic and scotch bonnet.</small></span><b>$29.79</b></li><li><span>Curry goat<small>With rice and peas, white rice, or pasta with vegetables.</small></span><b>$19.79</b></li><li><span>Jerk chicken<small>Seasoned with the 9 Mile jerk blend.</small></span><b>$16.99</b></li><li><span>Jerk pork</span><b>$19.49</b></li><li><span>Curry chicken<small>Boneless and halal.</small></span><b>$19.49</b></li><li><span>BBQ fried chicken<small>Fried crisp, then coated in tangy sauce.</small></span><b>$16.99</b></li><li><span>Crispy fried chicken</span><b>$16.99</b></li><li><span>Ackee and saltfish</span><b>$19.59</b></li><li><span>Chicken wings</span><b>$19.25</b></li><li><span>Vegan stew peas<small>Peas and beans in coconut cream with garlic and thyme.</small></span><b>$14.79</b></li></ul></details>
+   <details class="grp" open style="--c:var(--lime)"><summary><h3 class="chalk">Two meats</h3></summary><ul><li><span>Oxtail and curry goat</span><b>$31.79</b></li><li><span>Oxtail and pork</span><b>$31.79</b></li><li><span>Oxtail and chicken</span><b>$30.79</b></li><li><span>Curry goat and pork</span><b>$29.79</b></li><li><span>Curry goat and chicken</span><b>$26.79</b></li><li><span>Pork and chicken</span><b>$26.79</b></li></ul></details>
+   <details class="grp" open style="--c:var(--coral)"><summary><h3 class="chalk">Platters</h3></summary><ul><li><span>9Mile Chicken</span><b>$31.99</b></li><li><span>Yawwdie<small>Curry goat.</small></span><b>$35.99</b></li><li><span>Oxtail Papi</span><b>$37.99</b></li></ul></details>
+   <details class="grp" open style="--c:var(--violet)"><summary><h3 class="chalk">Loaded</h3></summary><ul><li><span>Oxtail mac and cheese</span><b>$27.99</b></li><li><span>Jerk chicken mac and cheese</span></li><li><span>Quesadilla<small>Oxtail or jerk chicken.</small></span></li><li><span>Pan the Bamboo fries</span></li><li><span>Oxtail loaded fries with wings</span></li></ul></details>
+   <details class="grp" open style="--c:var(--sky)"><summary><h3 class="chalk">Rice and noodles</h3></summary><ul><li><span>Jerk chicken fried rice</span><b>$20.59</b></li><li><span>Jerk chicken chow mein</span><b>$21.50</b></li><li><span>Oxtail chow mein</span><b>$29.79</b></li><li><span>Vegetable chow mein</span><b>$18.49</b></li></ul></details>
+   <details class="grp" open style="--c:var(--pink)"><summary><h3 class="chalk">Sides</h3></summary><ul><li><span>Rice and peas<small>With coconut milk, scotch bonnet and thyme.</small></span><b>$7.99</b></li><li><span>White rice</span><b>$6.99</b></li><li><span>Mac and cheese<small>Made without egg.</small></span><b>$5.79</b></li><li><span>Callaloo</span><b>$8.50</b></li><li><span>Steamed vegetables</span><b>$7.99</b></li><li><span>Stew peas</span><b>$7.49</b></li><li><span>Fries</span><b>$5.49</b></li><li><span>Macaroni salad</span><b>$4.79</b></li><li><span>Cole slaw</span><b>$4.29</b></li><li><span>Fried ripe plantain</span><b>$4.00</b></li><li><span>Brown butter cornbread</span><b>$3.79</b></li></ul></details>
+   <details class="grp" open style="--c:var(--yellow)"><summary><h3 class="chalk">Cheesecake</h3></summary><ul><li><span>Rum and raisin</span><b>$9.75</b></li><li><span>Mango</span><b>$9.75</b></li><li><span>Cherry</span><b>$9.50</b></li><li><span>Strawberry</span><b>$9.50</b></li><li><span>Cookies and cream</span><b>$9.50</b></li></ul></details>
+   <details class="grp" open style="--c:var(--lime)"><summary><h3 class="chalk">Drinks</h3></summary><ul><li><span>Ting<small>Grapefruit soda.</small></span><b>$4.99</b></li><li><span>Tropical Rhythm</span><b>$4.99</b></li><li><span>Tropical Delight</span><b>$4.99</b></li><li><span>Island ginger beer</span><b>$3.85</b></li><li><span>Island pineapple soda</span><b>$3.85</b></li><li><span>Coke, Fanta or ginger ale</span><b>$3.29</b></li><li><span>Water</span><b>$2.39</b></li></ul></details>
+  </div>
+  <p class="fine">Prices are from 9&nbsp;Mile’s DoorDash page on December 21, 2026. Prices at the counter may be different.</p>
+ </div>
+</div></section>
+
+<section class="cater" id="catering" aria-labelledby="h-cater">
+ <div class="ging" aria-hidden="true"></div>
+ <div class="cater-g">
+  <img class="ph" src="assets/turkey.webp" width="600" height="914" loading="lazy" alt="Glazed sorrel jerk turkey on a platter with stuffing, roasted carrots, orange slices and cranberries">
+  <div class="tx"><h2 id="h-cater">Trays for the whole table</h2>
+   <p>Order online and pick up at 1334&nbsp;Bloor&nbsp;St&nbsp;W.</p>
+   <div class="xmas" id="xmas"><h3>Christmas pre-orders</h3><p>Turkey dinner, $349.99, for pickup on December 24 or 25. Family Feast for 8 to 10 people, $249. Black cake, 9&nbsp;inch, $90.</p></div>
+   <ul class="trays">
+    <li><b>Stuffed patties</b> <i>$90</i><span>Tray of 10</span></li>
+    <li><b>Momo mix</b> <i>$119.99</i><span>60 pieces: oxtail, jerk and goat</span></li>
+    <li><b>Jerk chicken</b> <i>$95</i><span>Small tray</span></li>
+    <li><b>Curry goat</b> <i>$180</i><span>Medium tray</span></li>
+    <li><b>Oxtail</b> <i>$280</i><span>Medium tray, 8 lb</span></li>
+    <li><b>Mac and cheese</b> <i>$55</i><span>Small tray, serves 15</span></li>
+    <li><b>Jerk turkey</b> <i>$160</i><span>Classic or sorrel, without sides</span></li>
+   </ul>
+   <div class="acts"><a class="btn" href="https://order.toasttab.com/online/9mile" target="_blank" rel="noopener">Order catering online</a><a class="btn line" href="tel:+14378724029">Call (437) 872-4029</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="talk" aria-labelledby="h-talk"><div class="in">
+ <div class="talk-a"><h2 id="h-talk">What Google reviewers bring up most</h2>
+  <ol class="loud"><li style="--n:192">Oxtail <span>192 mentions</span></li><li style="--n:187">Patties <span>187</span></li><li style="--n:146">Curry goat <span>146</span></li><li style="--n:125">Jerk chicken <span>125</span></li></ol></div>
+ <div class="talk-b"><p class="score"><strong>4.3</strong> <span>out of 5, from<br>975 Google reviews</span></p>
+  <blockquote><p>“Friendly staff, incredible portions, wildly flavorful and for a good price!”</p><footer>Google review</footer></blockquote></div>
+</div></section>
+
+<section class="visit" id="visit" aria-labelledby="h-visit">
+ <div class="in visit-g">
+  <div class="v-a"><h2 id="h-visit">Come through</h2>
+   <p class="now" data-open></p>
+   <table id="hours"><caption>Opening hours</caption><tbody>
+    <tr data-d="1"><th scope="row">Monday</th><td>10 am to 10 pm</td></tr><tr data-d="2"><th scope="row">Tuesday</th><td>10 am to 10 pm</td></tr><tr data-d="3"><th scope="row">Wednesday</th><td>10 am to 10 pm</td></tr>
+    <tr data-d="4"><th scope="row">Thursday</th><td>10 am to 4 am</td></tr><tr data-d="5"><th scope="row">Friday</th><td>10 am to 4 am</td></tr><tr data-d="6"><th scope="row">Saturday</th><td>10 am to 4 am</td></tr>
+    <tr data-d="0"><th scope="row">Sunday</th><td>11 am to 8 pm</td></tr></tbody></table>
+   <p class="hol" id="hol">Holiday hours: December 24, 11&nbsp;am to midnight. December 25, 10&nbsp;am to 5&nbsp;pm.</p>
+  </div>
+  <div class="v-b"><svg class="map" viewBox="0 0 600 380" role="img" aria-label="Map: 9 Mile is on the north side of Bloor Street West, just west of Lansdowne Avenue. Lansdowne station is just north of Bloor on Lansdowne.">
+<rect width="600" height="380" fill="#7c1121"/>
+<g fill="none" stroke="#fff" stroke-linecap="butt"><path d="M-10 236 610 214" stroke-width="46"/><path d="M432-10 452 390" stroke-width="32"/><path d="M196 236 206 390" stroke-width="20" stroke="#f3d9dc"/></g>
+<g font-family="Hanken,system-ui,sans-serif" font-weight="700" fill="#2b070d"><text transform="translate(26 241) rotate(-2)" font-size="21">Bloor St W</text><text transform="translate(442 250) rotate(87.2)" font-size="17">Lansdowne Ave</text></g>
+<g font-family="Hanken,system-ui,sans-serif" font-weight="600" fill="#fff" font-size="18"><text x="218" y="340">St Helens Ave</text><text x="474" y="98">Lansdowne</text><text x="474" y="120">station</text></g>
+<circle cx="438" cy="104" r="11" fill="#12533b" stroke="#fff" stroke-width="4"/>
+<g transform="translate(316 150)"><path d="M0 62 -17 26H17Z" fill="#ffb21a"/><path transform="scale(1.34)" d="M31.1 0.0L30.5 1.5L29.3 2.8L28.6 4.1L28.9 5.6L29.7 7.2L29.8 8.8L28.9 10.0L27.3 10.9L26.3 12.0L26.2 13.5L26.5 15.3L26.2 16.8L24.9 17.7L23.1 18.2L21.8 18.9L21.3 20.3L21.1 22.1L20.4 23.5L18.9 24.0L17.1 24.0L15.6 24.3L14.7 25.5L14.0 27.2L12.9 28.3L11.4 28.4L9.6 27.8L8.1 27.7L6.9 28.6L5.8 30.0L4.4 30.8L2.9 30.4L1.4 29.4L0.0 28.9L-1.4 29.4L-2.9 30.4L-4.4 30.8L-5.8 30.0L-6.9 28.6L-8.1 27.7L-9.6 27.8L-11.4 28.4L-12.9 28.3L-14.0 27.2L-14.7 25.5L-15.6 24.3L-17.1 24.0L-18.9 24.0L-20.4 23.5L-21.1 22.1L-21.3 20.3L-21.8 18.9L-23.1 18.2L-24.9 17.7L-26.2 16.8L-26.5 15.3L-26.2 13.5L-26.3 12.0L-27.3 10.9L-28.9 10.0L-29.8 8.8L-29.7 7.2L-28.9 5.6L-28.6 4.1L-29.3 2.8L-30.5 1.5L-31.1 0.0L-30.5 -1.5L-29.3 -2.8L-28.6 -4.1L-28.9 -5.6L-29.7 -7.2L-29.8 -8.8L-28.9 -10.0L-27.3 -10.9L-26.3 -12.0L-26.2 -13.5L-26.5 -15.3L-26.2 -16.8L-24.9 -17.7L-23.1 -18.2L-21.8 -18.9L-21.3 -20.3L-21.1 -22.1L-20.4 -23.5L-18.9 -24.0L-17.1 -24.0L-15.6 -24.3L-14.7 -25.5L-14.0 -27.2L-12.9 -28.3L-11.4 -28.4L-9.6 -27.8L-8.1 -27.7L-6.9 -28.6L-5.8 -30.0L-4.4 -30.8L-2.9 -30.4L-1.4 -29.4L-0.0 -28.9L1.4 -29.4L2.9 -30.4L4.4 -30.8L5.8 -30.0L6.9 -28.6L8.1 -27.7L9.6 -27.8L11.4 -28.4L12.9 -28.3L14.0 -27.2L14.7 -25.5L15.6 -24.3L17.1 -24.0L18.9 -24.0L20.4 -23.5L21.1 -22.1L21.3 -20.3L21.8 -18.9L23.1 -18.2L24.9 -17.7L26.2 -16.8L26.5 -15.3L26.2 -13.5L26.3 -12.0L27.3 -10.9L28.9 -10.0L29.8 -8.8L29.7 -7.2L28.9 -5.6L28.6 -4.1L29.3 -2.8L30.5 -1.5Z" fill="#ffb21a"/><text y="13" text-anchor="middle" font-family="Bagel,system-ui,sans-serif" font-size="38" fill="#a3192b">9</text></g>
+<text x="316" y="90" text-anchor="middle" font-family="Hanken,system-ui,sans-serif" font-weight="800" font-size="24" fill="#fff">1334</text>
+</svg>
+   <p>Just west of Lansdowne Avenue, close to Lansdowne station. Takeout and delivery.</p>
+   <div class="acts"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=9+Mile+Jamaican+and+International+Cuisine+1334+Bloor+St+W+Toronto" target="_blank" rel="noopener">Get directions</a><a class="btn line" href="https://order.online/en-US/store/9-mile-jamaican-and-international-cuisine-toronto-29289841" target="_blank" rel="noopener">DoorDash page</a></div>
+  </div>
+ </div>
+ <div class="strip"><div class="in"><a href="tel:+14378805312">(437) 880-5312</a><a href="https://www.instagram.com/9_mile_ja/" target="_blank" rel="noopener">@9_mile_ja</a><span>1334 Bloor St W, Toronto</span></div></div>
+</section>
+</main>
+
+<footer class="about"><div class="in">
+ <div><h2>About this concept</h2>
+  <p>Bao Nguyen of baocreates designed this page to show what a new 9&nbsp;Mile website could look like. 9&nbsp;Mile did not order or approve it, and it will come down if they ask.</p>
+  <p>See more work at <a href="https://baocreatesco.github.io/?s=9mile">baocreatesco.github.io</a> or write to <a href="https://www.instagram.com/baocreates.co/">@baocreates.co</a> on Instagram.</p></div>
+ <div><p>Food photos and video frames belong to 9&nbsp;Mile and come from their Instagram, @9_mile_ja.</p>
+  <p>Hours are from their Instagram bio. Holiday hours and the rating are from Google Maps, menu prices from DoorDash, patty fillings from their boards on Google Maps, and catering prices from their Toast page. All were checked on December 21, 2026. Google lists different hours for Tuesday and Sunday, so 9&nbsp;Mile should confirm them.</p></div>
+</div></footer>
+
+<nav class="bar" aria-label="Quick actions"><a href="tel:+14378805312">Call</a><a href="#menu">Menu</a><a href="#visit">Find us</a></nav>
+</body>
+</html>
