@@ -56,9 +56,9 @@ const still = k => stills[k] ||= load(`assets/${PATTY[k].src}.webp`).then(im => 
 const nearest = i => { for (let d = 0; d < N; d++) { if (frames[i - d]) return frames[i - d]; if (frames[i + d]) return frames[i + d]; } };
 function put(im, a, fx = .5, fy = .53) {
   if (!im || a <= 0) return;
-  const w = im.naturalWidth, h = im.naturalHeight, s = Math.max(W / w, Ht / h), dw = w * s, dh = h * s;
+  const e = 3, w = im.naturalWidth - 2 * e, h = im.naturalHeight - 2 * e, s = Math.max(W / w, Ht / h), dw = w * s, dh = h * s; // e: the outermost pixels of the film frames are off colour
   cx.globalAlpha = a;
-  cx.drawImage(im, clamp(W / 2 - fx * dw, W - dw, 0), clamp(Ht * .5 - fy * dh, Ht - dh, 0), dw, dh);
+  cx.drawImage(im, e, e, w, h, clamp(W / 2 - fx * dw, W - dw, 0), clamp(Ht * .5 - fy * dh, Ht - dh, 0), dw, dh);
 }
 function layer(k, a) {
   if (k !== 'OMC') return put(PATTY[k].im, a, ...PATTY[k].at);

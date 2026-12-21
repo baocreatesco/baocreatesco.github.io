@@ -191,8 +191,9 @@ html:not(.js) :is(.pick,.hint){display:none}
 .map{width:100%;height:auto;border-radius:16px}
 .v-b p{font-size:18px;margin:16px 0 20px}
 .strip{background:var(--gold);box-shadow:1px 0 var(--gold);color:var(--ink);font-weight:750;font-size:19px}
-.strip .in{padding-block:18px;display:grid;gap:6px}
-.strip a{text-decoration:none}
+.strip .in{padding-block:10px;display:grid}
+.strip a,.strip span{display:flex;align-items:center;gap:12px;min-height:46px;text-decoration:none}
+.strip svg{flex:none}
 .strip a:hover{text-decoration:underline}
 
 /* footer */
@@ -215,12 +216,12 @@ html:not(.js) :is(.pick,.hint){display:none}
  .tower{width:calc(var(--aw)*1.6);font-size:clamp(13.5px,calc(var(--aw)*.066),21px)}
  .loud li{font-size:calc(var(--n)*.5px)}
  .cater-g .ph{aspect-ratio:16/11}
- .strip .in{display:flex;flex-wrap:wrap;gap:8px 34px}
+ .strip .in{display:flex;flex-wrap:wrap;gap:0 34px}
 }
 
 @media(min-width:900px){
  :root{--pad:40px;--head:68px;--sw:clamp(310px,46svh,392px);--in:max(var(--pad),calc((100vw - 1240px)/2 + var(--pad)))}
- html{scroll-padding-top:var(--head)}
+ html{scroll-padding-top:calc(var(--head) - 1px)}
  #patties{scroll-margin-top:0}
  body{font-size:18px;padding-bottom:0}
  .bar{display:none}
@@ -232,6 +233,7 @@ html:not(.js) :is(.pick,.hint){display:none}
  .top nav a{text-decoration:none;font-weight:650;font-size:17px;padding:8px 0;border-bottom:3px solid transparent}
  .top nav a:hover{border-color:var(--gold)}
  .top .btn{display:inline-flex;min-height:46px;padding:4px 18px}
+ .top nav a,.top .btn,.top .st{white-space:nowrap}
  .hero{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr) min(50vw,760px);height:calc(100svh - var(--head) - 33px);min-height:560px;max-height:900px}
  .hero-tx{align-self:center;padding:0 24px 0 var(--in)}
  .bn{display:none}.bw{display:inline}
@@ -291,8 +293,18 @@ html:not(.js) :is(.pick,.hint){display:none}
  .talk blockquote p{font-size:32px;line-height:1.25}
  .visit-g{grid-template-columns:1fr 1fr;gap:72px;padding-block:88px 72px}
  .strip{font-size:23px}
- .strip .in{display:flex;justify-content:space-between;gap:30px;padding-block:24px}
+ .strip .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 30px;padding-block:14px}
  .about .in{grid-template-columns:1fr 1fr;gap:72px;padding-block:64px 56px}
+}
+@media(min-width:900px) and (max-width:1010px){.top .st{display:none}.top nav{margin-left:auto}}
+/* a phone held sideways: photo on the right, the drawing beside it */
+@media(orientation:landscape) and (max-height:520px){.js .stage{min-height:0}.tower{font-size:clamp(13px,calc(var(--aw)*.07),16px)}}
+@media(orientation:landscape) and (max-height:520px) and (max-width:899px){
+ .stage{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 46vw}
+ .js .stage{padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom))}
+ .view{grid-area:1/2/3/3;margin:0;max-height:none}
+ .side{--aw:min(24vw,46svh);grid-area:2/1;align-content:end}
+ .pick label{flex:none}
 }
 @media(min-width:1700px){.hero h1{font-size:min(9.2vw,20.5svh,178px)}}
 @media(prefers-reduced-motion:reduce){
