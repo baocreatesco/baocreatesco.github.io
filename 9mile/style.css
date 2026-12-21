@@ -112,7 +112,7 @@ html:not(.js) :is(.pick,.hint){display:none}
 .sign img{width:100%;aspect-ratio:1.32;object-fit:cover;border-radius:14px 14px 0 0}
 .plate{padding:14px 16px 12px;min-height:106px;background:var(--red)}
 .plate h3{font:400 28px/1 var(--disp)}
-.plate p{font-size:16px;line-height:1.35;margin-top:7px}
+.plate p{font-size:16px;line-height:1.35;margin-top:7px;text-wrap:pretty}
 .cost{display:block;background:var(--glow);color:var(--ink);font-weight:800;font-size:18px;line-height:1.2;padding:9px 16px 10px;border-radius:0 0 14px 14px}
 .stop .stone{position:absolute;left:26px;bottom:-84px;z-index:1}
 .end .sign img{object-position:50% 7%}

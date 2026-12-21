@@ -93,7 +93,7 @@ function sync() {
 let last = 0;
 function tick(t) {
   raf = 0;
-  const dt = Math.min(50, t - last || 16); last = t;
+  const dt = Math.min(120, t - last || 16); last = t;
   const rest = Math.abs(goal - pos) < .5 ? Math.round(goal) : goal;
   pos += (rest - pos) * (1 - Math.exp(-dt / 85));
   if (Math.abs(rest - pos) < .02) pos = rest;
