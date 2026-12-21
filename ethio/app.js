@@ -6,7 +6,7 @@
   const d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday.slice(0,3)),t=+p.hour+p.minute/60;
   document.querySelectorAll('[data-shop]').forEach(e=>{const[o,c]=H[e.dataset.shop][d],n=H[e.dataset.shop][(d+1)%7][0];e.textContent=t<o?`Opens today at ${o} am`:t<c?`Open now, until ${c-12} pm`:`Closed now, back tomorrow at ${n} am`})};say();setInterval(say,60000);
  // bean picker
- const dots=document.querySelectorAll('.dot');document.querySelectorAll('[name=bean]').forEach((r,i)=>{const f=()=>{if(!r.checked)return;dots.forEach((d,j)=>d.classList.toggle('on',i===j));$('#far').textContent=`${r.nextSibling.textContent.replace('Washed ','')} is about ${r.dataset.far} of Addis Ababa.`};r.addEventListener('change',f);f()});
+ const dots=document.querySelectorAll('.dot'),fit=()=>dots.forEach(d=>{const t=d.querySelector('text').getBBox(),r=d.querySelector('rect');if(t.width){r.setAttribute('x',t.x-18);r.setAttribute('width',t.width+36)}});fit();document.fonts?.ready.then(fit);addEventListener('resize',fit);document.querySelectorAll('[name=bean]').forEach((r,i)=>{const f=()=>{if(!r.checked)return;dots.forEach((d,j)=>d.classList.toggle('on',i===j));$('#far').textContent=`${r.nextSibling.textContent.replace('Washed ','')} is about ${r.dataset.far} of Addis Ababa.`};r.addEventListener('change',f);dots[i].addEventListener('click',()=>{r.checked=true;f()});f()});
 
  // the pile: one 3D scene rendered green, half roasted and dark, blended by a heat map
  const hero=$('.hero'),cv=$('.hero canvas'),btn=$('.roast'),gl=cv.getContext('webgl',{antialias:false,alpha:false});if(!gl)return;
