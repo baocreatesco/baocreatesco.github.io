@@ -38,7 +38,7 @@ const PATTY = {
   OG: {src: 'p-og', at: [.5, .5], bars: [['patty', 'Patty'], ['jerk', 'Jerk chicken'], ['sauce', 'House sauce'], ['plantain', 'Plantain']], alt: 'Open patty with jerk chicken, house sauce and fried plantain'},
   JMC: {src: 'p-jmc', at: [.62, .62], bars: [['patty', 'Patty'], ['mac', 'Mac & cheese'], ['jerk', 'Jerk chicken'], ['sauce', 'House sauce'], ['plantain', 'Plantain']], alt: 'A tray of patties stuffed with jerk chicken, mac and cheese and plantain'},
   OMC: {bars: [['patty', 'Patty', 0], ['mac', 'Mac & cheese', 13], ['oxtail', 'Oxtail', 25], ['plantain', 'Plantain', 34]], alt: 'Open patty filled with mac and cheese, oxtail and fried plantain'},
-  Callaloo: {src: 'p-callaloo', at: [.5, .46], bars: [['vegpatty', 'Vegetable patty'], ['callaloo', 'Callaloo'], ['plantain', 'Plantain']], veg: 1, alt: 'Open vegetable patty with callaloo and fried plantain'},
+  Callaloo: {src: 'p-callaloo', at: [.5, .46], bars: [['vegpatty', 'Vegetable patty'], ['callaloo', 'Callaloo'], ['plantain', 'Plantain']], veg: 1, name: 'Callaloo', alt: 'Open vegetable patty with callaloo and fried plantain'},
   Ackee: {src: 'p-ackee', at: [.5, .5], bars: [['vegpatty', 'Patty'], ['ackee', 'Ackee & saltfish'], ['plantain', 'Plantain']], veg: 1, name: 'Ackee & saltfish', alt: 'Open patty with ackee and saltfish and fried plantain'}
 };
 let pos = 0, goal = 0, choice = 'OMC', mix = 1, from = null, W = 0, Ht = 0, raf = 0, loaded = false, shown = -1;
@@ -71,15 +71,17 @@ function paint() { if (from) layer(from, 1); layer(choice, from ? mix : 1); cx.g
 
 function stack(k) {
   const p = PATTY[k], n = p.bars.length;
-  tower.innerHTML = `<li class="lid${p.veg ? ' veg' : ''}"></li>` + p.bars.slice().reverse().map(b => `<li class="${b[0]}"></li>`).join('');
-  const li = [...tower.children]; li[0].textContent = p.name || `The ${k}`;
-  p.bars.forEach((b, i) => { li[n - i].textContent = b[1]; });
+  const row = (id, c = '') => `<li${c}><svg viewBox="0 0 480 168" aria-hidden="true"><use href="#a-${id}"/></svg><b></b></li>`;
+  tower.innerHTML = row(p.veg ? 'veglid' : 'lid', ' class="lid"') + p.bars.slice().reverse().map(b => row(b[0])).join('');
+  tower.classList.toggle('tall', n > 4);
+  const li = [...tower.children]; li[0].lastChild.textContent = p.name || `The ${k}`;
+  p.bars.forEach((b, i) => { li[n - i].lastChild.textContent = b[1]; });
   tower.setAttribute('aria-label', `${p.name || k}, from the bottom up`);
   cv.setAttribute('aria-label', p.alt);
   return li.reverse();
 }
 let bars = [];
-function drop(all) { bars.forEach((li, i) => { li.style.transitionDelay = `${i * 70}ms`; }); void tower.offsetWidth; bars.forEach(li => li.classList.add('on')); }
+function drop(all) { bars.forEach((li, i) => { li.style.setProperty('--d', `${i * 70}ms`); }); void tower.offsetWidth; bars.forEach(li => li.classList.add('on')); }
 function choose(k, quick) {
   if (k === choice) return;
   const go = () => { from = choice; choice = k; mix = quick ? 1 : 0; shown = -1; bars = stack(k); if (k === 'OMC' && goal < N - 1) sync(); else drop(); kick(); };
@@ -88,7 +90,7 @@ function choose(k, quick) {
 function sync() {
   if (choice !== 'OMC') return;
   const at = [...PATTY.OMC.bars.map(b => b[2]), N - 1.4];
-  bars.forEach((li, i) => { li.style.transitionDelay = '0ms'; li.classList.toggle('on', pos >= at[i]); });
+  bars.forEach((li, i) => { li.style.setProperty('--d', '0ms'); li.classList.toggle('on', pos >= at[i]); });
 }
 let last = 0;
 function tick(t) {

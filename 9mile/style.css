@@ -59,22 +59,25 @@ html:not(.js) :is(.pick,.hint){display:none}
 .view{grid-area:2/1;position:relative;min-height:0;margin-bottom:-46px}
 .view canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:linear-gradient(#000 74%,transparent 97%);mask:linear-gradient(#000 74%,transparent 97%)}
 .view noscript img{width:100%;height:100%;object-fit:cover}
-.side{grid-area:3/1;position:relative;padding-inline:var(--pad);display:grid;justify-items:center}
-.hint{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;bottom:calc(var(--bh,30px) + 14px);font-weight:750;font-size:18px;color:var(--ink);background:var(--gold);padding:7px 16px;border-radius:10px;transition:opacity .3s}
-.tower{--bh:30px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;width:min(300px,78vw);min-height:calc(var(--bh)*5 + 34px);font-weight:750;font-size:16px;line-height:1}
-.tower li{display:grid;place-items:center;height:var(--bh);width:100%;transition:transform .42s cubic-bezier(.3,1.5,.5,1),opacity .18s}
-.js .tower li:not(.on){transform:translateY(-34px) scaleX(.9);opacity:0}
-.patty{background:#f2981c;border-radius:10px 10px 22px 22px}
-.vegpatty{background:#f1d38b;border-radius:10px 10px 22px 22px}
-.mac{background:#ffd965;border-radius:99px;scale:.95 1}
-.oxtail{background:#4b1a10;color:#fff;border-radius:12px 16px 14px 18px;scale:.97 1}
-.plantain{background:#c4520c;color:#fff;border-radius:99px;scale:.84 1}
-.jerk{background:#7d3a22;color:#fff;border-radius:16px 12px 18px 12px;scale:.97 1}
-.sauce{background:#e79a54;border-radius:99px;scale:.9 1}
-.callaloo{background:#3d6a2c;color:#fff;border-radius:14px 18px 12px 16px;scale:.97 1}
-.ackee{background:#f5dc4e;border-radius:99px;scale:.95 1}
-.tower .lid{height:calc(var(--bh) + 14px);background:#f2981c;border-radius:50% 50% 10px 10px/88% 88% 10px 10px;font:400 25px/1 var(--disp);padding-top:4px}
-.tower .lid.veg{background:#f1d38b}
+.art{position:absolute;overflow:hidden}
+.side{--aw:min(56vw,236px,31svh);grid-area:3/1;position:relative;padding-inline:var(--pad);display:grid;justify-items:center}
+.hint{position:absolute;z-index:9;left:50%;transform:translateX(-50%);white-space:nowrap;bottom:calc(var(--aw)*.31);font-weight:750;font-size:18px;color:var(--ink);background:var(--gold);padding:7px 16px;border-radius:10px;transition:opacity .3s}
+/* the drawn patty: art on the left, one row of text per layer on the right */
+.tower{--bh:calc(var(--aw)*.142);position:relative;display:flex;flex-direction:column;justify-content:flex-end;width:min(100%,calc(var(--aw) + 156px));min-height:calc(var(--aw)*.945);padding-bottom:calc(var(--aw)*.045);font-weight:750;font-size:clamp(13.5px,3.85vw,16.5px);line-height:1.05}
+.tower li{position:relative;z-index:1;display:flex;align-items:center;height:var(--bh);padding-left:calc(var(--aw) + 18px);white-space:nowrap}
+.tower li:nth-last-child(2){z-index:2}.tower li:nth-last-child(3){z-index:3}.tower li:nth-last-child(4){z-index:4}.tower li:nth-last-child(5){z-index:5}.tower li:nth-last-child(6){z-index:6}
+.tower svg{position:absolute;z-index:1;left:0;bottom:calc(var(--aw)*-.06);width:var(--aw);height:calc(var(--aw)*.35);max-width:none}
+.tower li::before{content:"";position:absolute;left:calc(var(--aw)*.84);width:calc(var(--aw)*.16 + 11px);height:2px;border-radius:2px;background:var(--red)}
+.tower b{font-weight:inherit}
+.tower.tall{--bh:calc(var(--aw)*.129)}
+.tower .lid{height:calc(var(--aw)*.255);font:400 calc(var(--aw)*.115)/.95 var(--disp);color:var(--red);white-space:normal;text-shadow:0 0 5px var(--paper),0 0 12px var(--paper)}
+.tower .lid::before{display:none}
+.tower svg{transition:transform .5s var(--d,0s) cubic-bezier(.3,1.55,.5,1),opacity .16s var(--d,0s)}
+.tower b,.tower li::before{transition:transform .3s calc(var(--d,0s) + .1s),opacity .2s calc(var(--d,0s) + .1s)}
+.tower li::before{transform-origin:0 50%}
+.js .tower li:not(.on) svg{transform:translateY(-58px) rotate(-3deg);opacity:0}
+.js .tower li:not(.on) b{transform:translateX(-8px);opacity:0}
+.js .tower li:not(.on)::before{transform:scaleX(0);opacity:0}
 .js .pick{opacity:0;pointer-events:none;transform:translateY(10px)}
 .js .done .pick{opacity:1;pointer-events:auto;transform:none}
 .js .done .m1-tx{opacity:0;pointer-events:none;transform:translateY(-10px)}
@@ -203,10 +206,13 @@ html:not(.js) :is(.pick,.hint){display:none}
 .bar a:first-child{background:var(--gold);color:var(--ink)}
 .bar a:active{background:#fff;color:var(--ink)}
 
-@media(max-height:600px) and (max-width:899px){.tower{--bh:25px;font-size:15px}.stone{width:50px;height:54px}.stone b{font-size:27px}}
+@media(max-width:350px){.pick label{flex:none}}
+@media(max-height:600px) and (max-width:899px){.stone{width:50px;height:54px}.stone b{font-size:27px}}
 
 @media(min-width:560px) and (max-width:899px){
  .pour video,.view{max-height:78svh}
+ .side{--aw:max(150px,min(40vw,28svh,320px))}
+ .tower{width:calc(var(--aw)*1.6);font-size:clamp(13.5px,calc(var(--aw)*.066),21px)}
  .loud li{font-size:calc(var(--n)*.5px)}
  .cater-g .ph{aspect-ratio:16/11}
  .strip .in{display:flex;flex-wrap:wrap;gap:8px 34px}
@@ -247,10 +253,11 @@ html:not(.js) :is(.pick,.hint){display:none}
  .stone b{font-size:44px}
  .view{grid-area:1/2/3/3;margin:0 0 0 -15px;-webkit-mask:var(--cr);mask:var(--cr)}
  .view canvas{-webkit-mask:linear-gradient(#000 82%,transparent 99%);mask:linear-gradient(#000 82%,transparent 99%)}
- .side{grid-area:2/1;align-content:end;justify-items:start;padding:0 24px 6vh var(--in)}
- .hint{left:var(--in);transform:none;bottom:calc(6vh + var(--bh) + 20px);font-size:21px;--bh:min(7.2vh,56px)}
- .tower{--bh:min(7.2vh,56px);width:min(100%,430px);font-size:22px;gap:6px;min-height:0}
- .tower .lid{font-size:38px}
+ .side{--aw:min(24vw,44svh,440px);grid-area:2/1;align-content:end;justify-items:start;padding:0 24px 5vh var(--in)}
+ .hint{left:calc(var(--in) + var(--aw)*.5);bottom:calc(5vh + var(--aw)*.31);font-size:21px}
+ .tower{width:calc(var(--aw) + 230px);min-height:0;font-size:clamp(16px,calc(var(--aw)*.064),25px)}
+ .tower li{padding-left:calc(var(--aw) + 34px)}
+ .tower li::before{width:calc(var(--aw)*.16 + 25px)}
  .pick{gap:8px;padding-right:0}
  .pick legend{font-size:min(4.4vw,60px);margin-bottom:16px}
  .pick label{flex:none}
