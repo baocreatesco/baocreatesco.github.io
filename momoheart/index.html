@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Momo Heart, a website concept by baocreates</title>
+<meta name="description" content="A design concept by baocreates for Momo Heart, a Tibetan restaurant at 675 Lansdowne Ave in Toronto. This is not the official website.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f58a1f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Momo Heart, a website concept by baocreates">
+<meta property="og:description" content="A free design concept. Not the official Momo Heart website.">
+<meta property="og:url" content="https://baocreatesco.github.io/momoheart/">
+<meta property="og:image" content="https://baocreatesco.github.io/momoheart/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hands folding a spinach momo. Website concept for Momo Heart by baocreates.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/bc.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className='js'</script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#build">Skip to the menu</a>
+<aside class="note" aria-label="About this page">Concept by <a href="https://baocreatesco.github.io/?s=momoheart">baocreates</a>. Not the official Momo Heart website.</aside>
+
+<main>
+<section class="rig" id="top" aria-labelledby="h1"><div class="stick">
+ <div class="panel">
+  <header class="top"><img src="assets/logo.webp" width="300" height="500" alt="Momo Heart at 675, logo with a steaming momo and the name in Tibetan"><nav aria-label="Main"><a href="#build">Menu</a><a href="#us">About us</a><a href="#visit">Visit</a></nav></header>
+  <div class="say">
+   <h1 id="h1"><span>Hand-folded</span> Tibetan mōmōs</h1>
+   <p>At 675&nbsp;Lansdowne&nbsp;Ave, right by Lansdowne station.</p>
+   <p class="st" data-open>Monday to Saturday, 11:30 am to 9 pm</p>
+   <div class="acts"><a class="btn" href="#build">Build your plate</a><a class="btn line" href="tel:+14165517891">Call to order</a></div>
+  </div>
+ </div>
+ <div class="film" id="film">
+  <figure style="--x:38%;--y:36%"><img src="assets/roll.webp" width="900" height="1200" fetchpriority="high" alt="Green spinach dough rolled into a thin circle with a wooden pin"><figcaption>Roll</figcaption></figure>
+  <figure style="--x:52%;--y:45%"><img src="assets/fill.webp" width="900" height="1200" alt="Hands holding an open momo filled with chopped spinach and paneer"><figcaption>Fill</figcaption></figure>
+  <figure style="--x:60%;--y:62%"><img src="assets/fold.webp" width="900" height="1200" alt="Three folded green momos in a row, ready to steam"><figcaption>Fold</figcaption></figure>
+  <figure style="--x:46%;--y:44%"><img src="assets/pour.webp" width="900" height="1200" alt="Sauce poured from a pot over green momos in a foil tray"><figcaption>Sauce</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="build" id="build" aria-labelledby="h-build"><div class="in">
+ <div class="build-h"><h2 id="h-build">Build your plate</h2><p>Five momos, six styles, six sauces, three salads. That makes 540 different plates, and the sauce and salad are free.</p></div>
+ <div class="build-g">
+ <form id="plate">
+  <fieldset><legend>Momo</legend><div class="opts wide">
+   <label><input type="radio" name="momo" value="Beef" data-p="9.99"><span><b>Beef</b><i>$9.99</i><small>Ground beef, red and green onion, cilantro</small></span></label>
+   <label><input type="radio" name="momo" value="Chicken" data-p="9.99"><span><b>Chicken</b><i>$9.99</i><small>Ground chicken, red and green onion, cilantro</small></span></label>
+   <label><input type="radio" name="momo" value="Healthy Green" data-p="9.99" checked><span><b>Healthy Green</b><i>$9.99</i><small>Chopped spinach and paneer. Vegetarian</small></span></label>
+   <label><input type="radio" name="momo" value="Super Vegan" data-p="9.99"><span><b>Super Vegan</b><i>$9.99</i><small>Spinach, cabbage, carrot, black mushroom, tofu</small></span></label>
+   <label><input type="radio" name="momo" value="Potato" data-p="8.99"><span><b>Potato</b><i>$8.99</i><small>Mashed potato. Vegan</small></span></label></div></fieldset>
+  <fieldset><legend>Style</legend><div class="opts">
+   <label><input type="radio" name="style" value="Steamed" data-p="0" checked><span><b>Steamed</b><i>Included</i></span></label>
+   <label><input type="radio" name="style" value="Pan-fried" data-p=".99"><span><b>Kothey, pan-fried</b><i>+ $0.99</i></span></label>
+   <label><input type="radio" name="style" value="Fried" data-p=".99"><span><b>Fried</b><i>+ $0.99</i></span></label>
+   <label><input type="radio" name="style" value="Kurkure" data-p="1.5"><span><b>Kurkure</b><i>+ $1.50</i></span></label>
+   <label><input type="radio" name="style" value="Classic jhol" data-p="1.5"><span><b>Classic jhol</b><i>+ $1.50</i><small>Has peanuts</small></span></label>
+   <label><input type="radio" name="style" value="Butter chicken jhol" data-p="1.5"><span><b>Butter chicken jhol</b><i>+ $1.50</i></span></label></div></fieldset>
+  <fieldset class="sauce"><legend>Sauce</legend>
+   <div class="row8" id="bottles" aria-hidden="true"><img src="assets/bottles.webp" width="994" height="784" loading="lazy" alt=""><em id="mark"></em></div>
+   <div class="opts">
+   <label><input type="radio" name="sauce" value="Kiddos sauce"><span><b>Kiddos</b></span></label>
+   <label><input type="radio" name="sauce" value="People’s Choice sauce"><span><b>People’s Choice</b></span></label>
+   <label><input type="radio" name="sauce" value="Tibetan authentic sauce"><span><b>Tibetan authentic</b><small>Hot. Vegan</small></span></label>
+   <label><input type="radio" name="sauce" value="Chef’s Special sauce"><span><b>Chef’s Special</b></span></label>
+   <label><input type="radio" name="sauce" value="Teens’ Special sauce"><span><b>Teens’ Special</b><small>Vegan</small></span></label>
+   <label><input type="radio" name="sauce" value="Momoheart’s sauce" checked><span><b>Momoheart’s</b></span></label></div></fieldset>
+  <fieldset><legend>Salad</legend><div class="opts">
+   <label><input type="radio" name="salad" value="Tibetan coleslaw"><span><b>Tibetan coleslaw</b></span></label>
+   <label><input type="radio" name="salad" value="Tibetan authentic salad" checked><span><b>Tibetan authentic</b></span></label>
+   <label><input type="radio" name="salad" value="mixed greens"><span><b>Mixed greens</b></span></label></div></fieldset>
+ </form>
+ <aside class="ticket" aria-label="Your plate">
+  <svg id="tray" viewBox="0 0 360 210" aria-hidden="true"></svg>
+  <p class="say-it" id="say" aria-live="polite">Healthy Green momos, steamed, with Momoheart’s sauce and Tibetan authentic salad</p>
+  <p class="sum"><span>8 pieces</span><b id="sum">$9.99</b></p>
+  <a class="btn" href="tel:+14165517891">Call it in: (416)&nbsp;551-7891</a>
+  <p class="or">Or <a href="https://www.ubereats.com/ca/store/momoheart/fMkY3GVXVqSMu5wbVtEXOQ" target="_blank" rel="noopener">order on Uber Eats</a>. Delivery prices are higher.</p>
+ </aside>
+ </div>
+</div></section>
+
+<section class="rest" aria-labelledby="h-rest"><div class="in">
+ <h2 id="h-rest">Not only momos</h2>
+ <div class="rest-g">
+  <div><h3>Chicken plates</h3><p>Chilli, honey crispy, or sweet and sour chicken.</p>
+   <ul><li>With rice<i>$9.99</i></li><li>With salad<i>$9.99</i></li><li>With chowmein<i>$10.99</i></li><li>With rice and salad<i>$10.99</i></li><li>With chowmein and salad<i>$11.99</i></li></ul></div>
+  <div><h3>Half plates</h3><p>Four momos, for a snack.</p>
+   <ul><li>Beef, chicken, Super Vegan or Healthy Green<i>$5.99</i></li><li>Potato<i>$4.99</i></li></ul>
+   <h3 class="sp">Salads</h3><ul><li>Mixed greens with dressing<i>$4.99</i></li><li>Tibetan coleslaw<i>$2.50</i></li><li>Tibetan authentic salad<i>$2.50</i></li></ul></div>
+  <div><h3>Drinks</h3><ul><li>Mango lassi<i>$4.99</i></li><li>Banana lassi<i>$4.99</i></li><li>Plain lassi, sweet or salted<i>$3.99</i></li><li>Pop<i>$1.50</i></li><li>Water<i>$1.00</i></li></ul>
+   <h3 class="sp">To take home</h3><p>Frozen momos and bottled sauces. Ask at the counter.</p></div>
+ </div>
+ <p class="fine">In-store prices from the menu on Momo Heart’s website, checked on December 21, 2026. Tell the staff about any allergies.</p>
+</div></section>
+
+<section class="us" id="us" aria-labelledby="h-us">
+ <img src="assets/team.webp" width="844" height="1014" loading="lazy" alt="Three people from the Momo Heart team in orange T-shirts, in front of a green wall with a purple neon sign">
+ <div class="us-tx"><h2 id="h-us">Made with love and care</h2>
+  <p>We cook traditional Tibetan food, and we named the place after the momo, the Tibetan dumpling at the centre of our menu.</p>
+  <blockquote><p>“Really nice family-run restaurant, awesome momos and tasty sauces.”</p><footer>Google review</footer></blockquote>
+  <p class="score"><b>4.8</b> out of 5 from 236 Google reviews</p></div>
+</section>
+
+<section class="visit" id="visit" aria-labelledby="h-visit"><div class="in visit-g">
+ <div><h2 id="h-visit">Look for the giant momo in the window</h2>
+  <p class="st" data-open></p>
+  <dl><div><dt>Monday to Saturday</dt><dd>11:30 am to 9 pm</dd></div><div><dt>Sunday</dt><dd>Closed</dd></div></dl>
+  <address>675 Lansdowne Ave, Toronto, ON M6H&nbsp;3Y9</address>
+  <p>Dine in, curbside pickup or delivery.</p>
+  <div class="acts"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Momoheart%40675%2C%20675%20Lansdowne%20Ave%2C%20Toronto" target="_blank" rel="noopener">Get directions</a><a class="btn line" href="https://www.instagram.com/momoheartat675/" target="_blank" rel="noopener">@momoheartat675</a></div></div>
+ <img src="assets/window.webp" width="700" height="933" loading="lazy" alt="Momo Heart logo on the restaurant window: a big steaming momo above the name">
+</div></section>
+</main>
+
+<footer class="about"><div class="in">
+ <div><h2>About this concept</h2>
+  <p>Bao Nguyen of baocreates designed this page to show what a new Momo Heart website could look like. Momo Heart did not order or approve it, and it will come down if they ask.</p>
+  <p>See more work at <a href="https://baocreatesco.github.io/?s=momoheart">baocreatesco.github.io</a> or write to <a href="https://www.instagram.com/baocreates.co/">@baocreates.co</a> on Instagram.</p></div>
+ <div><p>The logo and photos belong to Momo Heart and come from their website and the photos they posted on Google Maps.</p>
+  <p>The menu is from their website, piece counts from Uber Eats, hours and rating from Google Maps. All were checked on December 21, 2026. Holiday hours may differ, so call first.</p></div>
+</div></footer>
+<nav class="dock" aria-label="Quick actions"><a href="tel:+14165517891">Call</a><a href="#build">Menu</a><a href="#visit">Find us</a></nav>
+</body>
+</html>
