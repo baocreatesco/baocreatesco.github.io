@@ -15,21 +15,22 @@
 
 
 
-<link rel="preload" href="assets/sign.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="assets/bodoni.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="preload" href="assets/script.woff2" as="font" type="font/woff2" crossorigin="">
 
 <script>document.documentElement.className='js'</script>
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="../../favicon.svg"><link rel="stylesheet" href="../live.css"><style>.logo b{font:400 clamp(4.6rem,11.5vw,11rem)/.8 Sign,sans-serif!important;-webkit-text-stroke:0!important;letter-spacing:-.01em}.door .in b{font-family:Sign,sans-serif!important}</style></head>
+<link rel="icon" href="../../favicon.svg"><link rel="stylesheet" href="../live.css"><style>.logo b{font:800 clamp(5.4rem,14.5vw,14rem)/.86 Bod,serif!important;letter-spacing:-.045em;-webkit-text-stroke:0!important}.logo span{margin:.2em 0 0 .15em!important}</style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <aside class="note" aria-label="About this page">Concept by <a href="https://baocreatesco.github.io/?s=buco">baocreates</a>. Not the official Buco site.</aside>
 <main id="main">
 <section class="hero" aria-labelledby="t">
-<div class="peek"><img src="assets/shelf.webp" alt="Wooden shelves inside Buco: jars of tomato sauce, giardiniera, olives, dried pasta and red cup sets" width="685" height="914"></div>
+<div class="peek"><img src="assets/shelf.webp" alt="Wooden shelves inside Buco: jars of tomato sauce, giardiniera, olives, dried pasta and red cup sets" width="1080" height="1521"></div>
 <canvas id="wall" aria-hidden="true"></canvas><canvas id="fall" aria-hidden="true"></canvas>
+<nav aria-label="Sections"><a href="#coffee">Coffee</a><a href="#sandwiches">Sandwiches</a><a href="#catering">Catering</a><a href="#visit">Visit</a></nav>
 <div class="say">
-<p class="logo"><b>buco</b><span>café <i>•</i> mercato</span></p>
+<p class="logo"><b id="logo">buco<i id="base"></i></b><span id="sub">café • mercato</span></p>
 <h1 id="t">The hole in the wall on Brock</h1>
 <p class="lead">116 square feet of espresso, sandwiches and Italian groceries. It gets bigger on February 1.</p>
 <p class="go"><a class="btn" href="#coffee">See the menu</a><button class="btn o" id="knock" type="button">Knock out a brick</button></p>
@@ -38,48 +39,52 @@
 </section>
 
 <section class="two" id="next" aria-labelledby="n">
-<div class="door"><div class="in" aria-hidden="true"><b>buco</b><strong>2.0</strong></div><div class="bricks" id="bricks" aria-hidden="true"></div></div>
-<div class="tx"><h2 id="n"><span id="left">Opening February 1</span></h2>
+<div class="tx"><h2 id="n"><b id="left"></b> <span id="leftw">Opening February 1</span></h2>
 <p>Buco 2.0 opens on February 1, 2027, right next door to the first one. All the food, the pastries and the Italian groceries, with room to turn around.</p>
-<p>This wall loses one brick a day until then.</p></div>
+<p>This doorway loses one brick a day until then.</p></div>
+<div class="door"><div class="in" aria-hidden="true"><img src="assets/shelf.webp" alt="" width="1080" height="1521" loading="lazy"><strong>2.0</strong></div><div class="bricks" id="bricks" aria-hidden="true"></div></div>
 </section>
 
 <section class="coffee" id="coffee" aria-labelledby="c">
-<div class="cup"><img src="assets/latte.webp" alt="A cappuccino from above with a heart poured in the foam" width="835" height="914" loading="lazy"></div>
+<div class="cup"><img src="assets/latte.webp" alt="A cappuccino from above with a heart poured in the foam, on a dark marble counter" width="1143" height="1247" loading="lazy"></div>
 <div class="board"><h2 id="c">Coffee</h2>
 <ul class="short"><li><b>Espresso</b><span>2.50 <i>or</i> 3.50</span></li><li><b>Macchiato</b><span>3.00 <i>or</i> 4.00</span></li><li><b>Cortado</b><span>3.00 <i>or</i> 4.00</span></li></ul>
 <table><thead><tr><td></td><th scope="col">10 oz</th><th scope="col">12 oz</th><th scope="col">16 oz</th></tr></thead><tbody><tr><th scope="row">Americano</th><td>2.75</td><td>3.75</td><td><span class="vh">not offered</span></td></tr><tr><th scope="row">Misto</th><td>3.50</td><td>4.50</td><td><span class="vh">not offered</span></td></tr><tr><th scope="row">Cappuccino</th><td>3.75</td><td>4.75</td><td><span class="vh">not offered</span></td></tr><tr><th scope="row">Latte</th><td><span class="vh">not offered</span></td><td>4.50</td><td>5.50</td></tr><tr><th scope="row">Nutella latte</th><td><span class="vh">not offered</span></td><td>5.50</td><td>6.50</td></tr><tr><th scope="row">Pistachio crema latte</th><td><span class="vh">not offered</span></td><td>6.50</td><td>7.50</td></tr><tr><th scope="row">Chai latte</th><td><span class="vh">not offered</span></td><td>4.50</td><td>5.50</td></tr><tr><th scope="row">Matcha latte</th><td>4.00</td><td>5.00</td><td>6.00</td></tr><tr><th scope="row">Mocha</th><td><span class="vh">not offered</span></td><td>5.00</td><td>6.00</td></tr><tr><th scope="row">London fog</th><td><span class="vh">not offered</span></td><td>4.50</td><td>5.50</td></tr><tr><th scope="row">Hot chocolate</th><td>4.00</td><td>4.50</td><td>5.00</td></tr><tr><th scope="row">Mint hot chocolate</th><td>4.50</td><td>5.00</td><td>5.50</td></tr><tr><th scope="row">Loose leaf tea</th><td><span class="vh">not offered</span></td><td><span class="vh">not offered</span></td><td>3.50</td></tr></tbody></table>
 <p class="ex">Extra shot or flavour, $1. Any drink iced, $1.</p>
-<p class="new"><b>New this winter</b> White chocolate and pistachio crema latte with whipped cream and candy cane sprinkles, $7.50. Make it a double for $1.</p></div>
+<div class="new"><p class="big">$7.50</p><p><b>White chocolate and pistachio crema latte</b> New this winter, with whipped cream and candy cane sprinkles. A double is $1 more.</p></div></div>
 </section>
 
 <section class="sand" id="sandwiches" aria-labelledby="s">
 <h2 id="s">Sandwiches with first names</h2>
-<article><img src="assets/paulie.webp" alt="Two croissant sandwiches filled with cotto, arugula and pickled eggplant" width="685" height="914" loading="lazy"><h3>The Paulie</h3><p>Cotto, arugula and Italian pickled eggplant on a cornetto.</p></article>
-<article><img src="assets/vinny.webp" alt="Sesame bagels piled with cotto, frittata, red onion and pickled eggplant" width="654" height="680" loading="lazy"><h3>The Vinny on steroids</h3><p>Sesame bagel, cotto, a slice of homemade frittata, pickled eggplant, red onion, tomato, arugula and sea salt.</p></article>
+<article><img src="assets/paulie.webp" alt="Two croissant sandwiches filled with cotto, arugula and pickled eggplant" width="1142" height="1520" loading="lazy"><h3>The Paulie</h3><p>Cotto, arugula and Italian pickled eggplant on a cornetto.</p></article>
+<article><img src="assets/vinny.webp" alt="Sesame bagels piled with cotto, frittata, red onion and pickled eggplant" width="1134" height="800" loading="lazy"><h3>The Vinny on steroids</h3><p>Sesame bagel, cotto, a slice of homemade frittata, pickled eggplant, red onion, tomato, arugula and sea salt.</p></article>
 </section>
 
-<section class="shelf" id="shelf" aria-labelledby="m">
+<section class="sauce" id="shelf" aria-labelledby="m">
+<img src="assets/jars.webp" alt="Open glass jars with fresh basil inside, some already filled with red tomato sauce" width="1135" height="1131" loading="lazy">
 <div class="tx"><h2 id="m">We make it like Nonna’s watching</h2>
-<p>The tomato sauce is homemade, jarred with fresh basil, and it’s always on the shelf. Around it, whatever else fits:</p>
-<ul><li>Dried pasta</li><li>Giardiniera and olives</li><li>Panettone, pandoro and torrone</li><li>Wine jelly</li><li>Cup sets that speak Italian</li><li>Sapone di Calabria body wash</li><li>Malocchio keychains, $7</li><li>Gift baskets, ready or made to order</li></ul></div>
-<img src="assets/jars.webp" alt="Open glass jars with fresh basil inside, some already filled with red tomato sauce" width="654" height="680" loading="lazy">
+<p>The tomato sauce is homemade, jarred with fresh basil, and it’s always on the shelf. Around it, whatever else fits.</p>
+<ul><li>Dried pasta</li><li>Giardiniera and olives</li><li>Panettone, pandoro, torrone</li><li>Wine jelly</li><li>Cup sets that speak Italian</li><li>Sapone di Calabria</li><li>Malocchio keychains, $7</li><li>Gift baskets</li></ul></div>
 </section>
 
 <section class="cater" id="catering" aria-labelledby="k">
-<form class="pad" id="pad"><h2 id="k">Feeding a crowd</h2>
+<form class="pad" id="pad">
+<div class="pick"><h2 id="k">Feeding a crowd</h2>
 <p>Catering specials for November and December. Pick what you need, copy the list and send it to Buco on Instagram.</p>
 <h3>Sandwiches <span>10 or more</span></h3><ul><li data-k="steak" data-n="Steak" data-p="12" data-g="s"><div><b>Steak</b><span>Sautéed peppers and onions, on a bun</span></div><p class="pr">$12<i>each</i></p><div class="step"><button type="button" class="m" aria-label="Fewer: Steak" disabled="">−</button><output aria-label="Steak, how many">0</output><button type="button" class="a" aria-label="More: Steak">+</button></div></li><li data-k="veal" data-n="Veal" data-p="12" data-g="s"><div><b>Veal</b><span>Sautéed mushrooms and onions, on a bun</span></div><p class="pr">$12<i>each</i></p><div class="step"><button type="button" class="m" aria-label="Fewer: Veal" disabled="">−</button><output aria-label="Veal, how many">0</output><button type="button" class="a" aria-label="More: Veal">+</button></div></li><li data-k="cold" data-n="Cold cut combo" data-p="11" data-g="s"><div><b>Cold cut combo</b><span>Italian deli meats, tomato, arugula, cheese, housemade aioli</span></div><p class="pr">$11<i>each</i></p><div class="step"><button type="button" class="m" aria-label="Fewer: Cold cut combo" disabled="">−</button><output aria-label="Cold cut combo, how many">0</output><button type="button" class="a" aria-label="More: Cold cut combo">+</button></div></li><li data-k="veg" data-n="Veggie" data-p="11" data-g="s"><div><b>Veggie</b><span>Grilled zucchini and eggplant, cheese, housemade aioli</span></div><p class="pr">$11<i>each</i></p><div class="step"><button type="button" class="m" aria-label="Fewer: Veggie" disabled="">−</button><output aria-label="Veggie, how many">0</output><button type="button" class="a" aria-label="More: Veggie">+</button></div></li></ul>
-<h3>Party-size mains</h3><ul><li data-k="lasagna" data-n="Lasagna" data-p="85" data-g="m"><div><b>Lasagna</b><span>House sauce, mozzarella, ground beef</span></div><p class="pr">$85<i>feeds 6 to 8</i></p><div class="step"><button type="button" class="m" aria-label="Fewer: Lasagna" disabled="">−</button><output aria-label="Lasagna, how many">0</output><button type="button" class="a" aria-label="More: Lasagna">+</button></div></li><li data-k="penne" data-n="Penne" data-p="50" data-g="m"><div><b>Penne</b><span>House sauce or vodka sauce</span></div><p class="pr">$50<i>feeds 6 to 8</i></p><div class="step"><button type="button" class="m" aria-label="Fewer: Penne" disabled="">−</button><output aria-label="Penne, how many">0</output><button type="button" class="a" aria-label="More: Penne">+</button></div></li><li data-k="cutlet" data-n="Beef cutlet" data-p="90" data-g="m"><div><b>Beef cutlet</b><span>Tender fast-fry steaks with sautéed onions</span></div><p class="pr">$90<i>feeds 8 to 10</i></p><div class="step"><button type="button" class="m" aria-label="Fewer: Beef cutlet" disabled="">−</button><output aria-label="Beef cutlet, how many">0</output><button type="button" class="a" aria-label="More: Beef cutlet">+</button></div></li><li data-k="parm" data-n="Chicken parm" data-p="95" data-g="m"><div><b>Chicken parm</b><span>Breaded cutlets, house sauce, mozzarella</span></div><p class="pr">$95<i>feeds 8 to 10</i></p><div class="step"><button type="button" class="m" aria-label="Fewer: Chicken parm" disabled="">−</button><output aria-label="Chicken parm, how many">0</output><button type="button" class="a" aria-label="More: Chicken parm">+</button></div></li><li data-k="salad" data-n="Salad" data-p="35" data-g="m"><div><b>Salad</b><span>Lettuce, tomato, red onion, feta, olives, cucumber</span></div><p class="pr">$35<i>feeds 8 to 10</i></p><div class="step"><button type="button" class="m" aria-label="Fewer: Salad" disabled="">−</button><output aria-label="Salad, how many">0</output><button type="button" class="a" aria-label="More: Salad">+</button></div></li></ul>
-<div class="sum"><div class="tot" aria-live="polite"><b id="total">$0</b><span id="sum">Nothing picked yet</span></div><p class="go"><button class="btn" id="copy" type="button" disabled="">Copy the list</button><a class="btn o" href="https://ig.me/m/bucocafemercato">Message Buco</a></p></div>
+<h3>Party-size mains</h3><ul><li data-k="lasagna" data-n="Lasagna" data-p="85" data-g="m"><div><b>Lasagna</b><span>House sauce, mozzarella, ground beef</span></div><p class="pr">$85<i>feeds 6 to 8</i></p><div class="step"><button type="button" class="m" aria-label="Fewer: Lasagna" disabled="">−</button><output aria-label="Lasagna, how many">0</output><button type="button" class="a" aria-label="More: Lasagna">+</button></div></li><li data-k="penne" data-n="Penne" data-p="50" data-g="m"><div><b>Penne</b><span>House sauce or vodka sauce</span></div><p class="pr">$50<i>feeds 6 to 8</i></p><div class="step"><button type="button" class="m" aria-label="Fewer: Penne" disabled="">−</button><output aria-label="Penne, how many">0</output><button type="button" class="a" aria-label="More: Penne">+</button></div></li><li data-k="cutlet" data-n="Beef cutlet" data-p="90" data-g="m"><div><b>Beef cutlet</b><span>Tender fast-fry steaks with sautéed onions</span></div><p class="pr">$90<i>feeds 8 to 10</i></p><div class="step"><button type="button" class="m" aria-label="Fewer: Beef cutlet" disabled="">−</button><output aria-label="Beef cutlet, how many">0</output><button type="button" class="a" aria-label="More: Beef cutlet">+</button></div></li><li data-k="parm" data-n="Chicken parm" data-p="95" data-g="m"><div><b>Chicken parm</b><span>Breaded cutlets, house sauce, mozzarella</span></div><p class="pr">$95<i>feeds 8 to 10</i></p><div class="step"><button type="button" class="m" aria-label="Fewer: Chicken parm" disabled="">−</button><output aria-label="Chicken parm, how many">0</output><button type="button" class="a" aria-label="More: Chicken parm">+</button></div></li><li data-k="salad" data-n="Salad" data-p="35" data-g="m"><div><b>Salad</b><span>Lettuce, tomato, red onion, feta, olives, cucumber</span></div><p class="pr">$35<i>feeds 8 to 10</i></p><div class="step"><button type="button" class="m" aria-label="Fewer: Salad" disabled="">−</button><output aria-label="Salad, how many">0</output><button type="button" class="a" aria-label="More: Salad">+</button></div></li></ul></div>
+<div class="slip"><p class="hd">Your order</p><ol id="lines" aria-hidden="true"></ol>
+<div class="tot" aria-live="polite"><b id="total">$0</b><span id="sum">Nothing picked yet</span></div>
+<p class="go"><button class="btn" id="copy" type="button" disabled="">Copy the list</button><a class="btn o" href="https://ig.me/m/bucocafemercato">Message Buco</a></p></div>
 </form>
 </section>
 
 <section class="visit" id="visit" aria-labelledby="v">
-<div><h2 id="v">615A Brock Avenue</h2><p>Just north of Bloor. Look for the blue bricks.</p>
+<h2 id="v"><span>615A</span> Brock Avenue</h2>
+<div class="row"><div><p>Just north of Bloor. Look for the blue bricks.</p>
 <p class="go"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Buco+Caf%C3%A9+Mercato%2C+615A+Brock+Ave%2C+Toronto">Get directions</a><a class="btn o" href="https://www.instagram.com/bucocafemercato/">@bucocafemercato</a></p></div>
-<dl><dt>Monday to Friday</dt><dd>7:30 am to 3 pm</dd><dt>Saturday</dt><dd>8 am to 4 pm</dd><dt>Sunday</dt><dd>9 am to 4 pm</dd>
-<dt class="h">Christmas Eve and Christmas Day</dt><dd class="h">8 am to 3 pm</dd><dt class="h">New Year’s Eve and New Year’s Day</dt><dd class="h">8 am to 3 pm</dd></dl>
+<dl><div><dt>Monday to Friday</dt><dd>7:30 am to 3 pm</dd></div><div><dt>Saturday</dt><dd>8 am to 4 pm</dd></div><div><dt>Sunday</dt><dd>9 am to 4 pm</dd></div>
+<div><dt>Dec 24, 25, 31, Jan 1</dt><dd>8 am to 3 pm</dd></div></dl></div>
 </section>
 </main>
 
