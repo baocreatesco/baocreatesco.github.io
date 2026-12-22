@@ -57,11 +57,11 @@ size();open(true);let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth
 document.fonts&&document.fonts.ready.then(()=>{if(Math.abs(hero.getBoundingClientRect().height-H)>2){size();open(false)}});
 
 /* catering */
-const li=[...document.querySelectorAll('.pad li')],q=new Map(li.map(e=>[e,0])),sum=$('#sum'),copy=$('#copy');
+const li=[...document.querySelectorAll('.pad li')],q=new Map(li.map(e=>[e,0])),sum=$('#sum'),tot=$('#total'),copy=$('#copy');
 const list=()=>li.filter(e=>q.get(e)).map(e=>`${q.get(e)} x ${e.dataset.n}`);
 function tally(){let total=0,s=0;li.forEach(e=>{const n=q.get(e);total+=n*e.dataset.p;if(e.dataset.g==='s')s+=n;e.querySelector('output').textContent=n;e.querySelector('.m').disabled=!n;e.classList.toggle('on',n>0)});
-const short=s>0&&s<10;copy.disabled=!total||short;copy.textContent='Copy the list';sum.textContent=!total?'Nothing picked yet.':short?`$${total} so far. Add ${10-s} more sandwich${s===9?'':'es'} to reach 10.`:`$${total} before tax.`;return total}
+const short=s>0&&s<10;copy.disabled=!total||short;copy.textContent='Copy the list';tot.textContent='$'+total.toLocaleString('en-CA');sum.textContent=!total?'Nothing picked yet':short?`Add ${10-s} more sandwich${s===9?'':'es'} to reach 10`:'Before tax';return total}
 $('#pad').addEventListener('click',e=>{const b=e.target.closest('.step button');if(!b)return;const l=b.closest('li');q.set(l,Math.max(0,Math.min(99,q.get(l)+(b.className==='a'?1:-1))));tally()});
 $('#pad').addEventListener('submit',e=>e.preventDefault());
-copy.addEventListener('click',async()=>{const t=`Hi Buco! I’d like to order:\n${list().join('\n')}\nTotal on the menu: $${tally()}. When could it be ready?`;try{await navigator.clipboard.writeText(t);copy.textContent='Copied'}catch{sum.textContent=t}});
+copy.addEventListener('click',async()=>{const t=`Hi Buco! I’d like to order:\n${list().join('\n')}\nTotal on the menu: $${tally()}. When could it be ready?`;try{await navigator.clipboard.writeText(t);copy.textContent='Copied'}catch{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();copy.textContent=document.execCommand('copy')?'Copied':'Try again';a.remove()}});
 })();

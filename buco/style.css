@@ -95,7 +95,10 @@ tbody tr{border-top:2px solid #ffffff3d}
 .step output{width:40px;text-align:center;font-weight:700;font-size:1.15rem;font-variant-numeric:tabular-nums}
 .pad li.on{background:#eaf0ff;box-shadow:-14px 0 #eaf0ff,14px 0 #eaf0ff}
 .sum{margin-top:28px;border-top:4px solid var(--ink);padding-top:18px;display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
-#sum{font-weight:700;font-size:1.1875rem;max-width:22em}
+.tot{flex:1 1 17rem;min-width:0}
+#total{display:block;font:400 3rem/1 Sign,sans-serif;font-variant-numeric:tabular-nums}
+#sum{display:block;min-height:1.6em;line-height:1.6;white-space:nowrap}
+#copy{min-width:10.2rem;justify-content:center}
 .pad .btn{background:var(--deep);border-color:var(--deep);color:#fff}
 .pad .btn.o{background:none;color:var(--deep)}
 .pad .btn:disabled{background:#e6e8ef;border-color:#e6e8ef;color:#565c70;cursor:default}
