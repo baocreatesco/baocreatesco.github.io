@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en-CA"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Billy's Souvlaki Place, a demo by baocreates</title>
+<meta name="description" content="A design concept by baocreates for Billy's Souvlaki Place, a Greek diner on Dovercourt Road in Toronto. This is not the official website.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#12204f">
+
+
+
+
+
+
+
+
+
+
+<link rel="preload" href="assets/goblin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className='js'</script>
+<script src="app.js" defer=""></script>
+<link rel="icon" href="../../favicon.svg"><link rel="stylesheet" href="../live.css"></head>
+<body>
+<a class="skip" href="#board">Skip to the menu</a>
+<aside class="note" aria-label="About this page">Concept by <a href="https://baocreatesco.github.io/?s=billys">baocreates</a>. Not the official Billy's site.</aside>
+<main>
+<div class="front">
+<header class="sign"><div class="key"><h1><span class="by">Billy’s</span> <span class="sp">Souvlaki <span>Place</span></span></h1><p>Eat in or take out</p></div></header>
+<nav aria-label="Main"><a href="#board">Menu</a><a href="#find">Hours</a><a href="tel:+14165550142">Call (416) 555-0142</a></nav>
+<section class="window" aria-labelledby="h-b">
+ <div class="glass">
+  <img id="plate" src="assets/b-sunny-bacon.webp" srcset="assets/b-sunny-bacon-s.webp 760w,assets/b-sunny-bacon.webp 1300w" sizes="(max-width:899px) 100vw, 60vw" width="1300" height="936" fetchpriority="high" alt="Oval white plate with three sunny side up eggs, bacon, home fries and toast, beside a mug of coffee">
+  <p class="neon" data-neon=""><span aria-hidden="true">Open</span><i class="vh" data-neon-t="">Open 9 am to 9 pm every day</i></p>
+ </div>
+ <form class="paper" action="#">
+  <h2 id="h-b">All day breakfast <em>Special</em></h2>
+  <p class="what">3 eggs any style, home fries and toast. Circle yours.</p>
+  <fieldset><legend>Eggs</legend><label><input type="radio" name="eggs" value="Sunny side up" checked=""><span>Sunny side up<svg viewBox="0 0 120 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M70 3C35 1 5 9 4 25c0 15 26 22 58 21 33 0 55-8 54-23C115 8 84 2 48 5"></path></svg></span></label><label><input type="radio" name="eggs" value="Over easy"><span>Over easy<svg viewBox="0 0 120 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M58 4C22 5 2 14 5 29c4 14 34 18 64 16 30-3 49-12 46-25C111 7 78 2 40 7"></path></svg></span></label><label><input type="radio" name="eggs" value="Scrambled"><span>Scrambled<svg viewBox="0 0 120 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M64 3C30 3 3 13 4 27c2 15 32 20 62 18 29-2 51-9 50-22C115 9 80 1 52 6"></path></svg></span></label></fieldset>
+  <fieldset><legend>Meat</legend><label><input type="radio" name="meat" value="Bacon" checked=""><span>Bacon<svg viewBox="0 0 120 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M58 4C22 5 2 14 5 29c4 14 34 18 64 16 30-3 49-12 46-25C111 7 78 2 40 7"></path></svg></span></label><label><input type="radio" name="meat" value="Ham"><span>Ham<svg viewBox="0 0 120 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M64 3C30 3 3 13 4 27c2 15 32 20 62 18 29-2 51-9 50-22C115 9 80 1 52 6"></path></svg></span></label><label><input type="radio" name="meat" value="Sausages"><span>Sausages<svg viewBox="0 0 120 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M70 3C35 1 5 9 4 25c0 15 26 22 58 21 33 0 55-8 54-23C115 8 84 2 48 5"></path></svg></span></label></fieldset>
+  <p class="order" aria-live="polite" id="order">3 eggs sunny side up with bacon</p>
+  <div class="pay"><p><b>$7.99</b> before 11 am</p><a class="btn" href="tel:+14165550142">Call it in</a></div>
+ </form>
+</section>
+</div>
+
+<section class="board" id="board" aria-labelledby="h-m">
+ <div class="rail"><h2 id="h-m">On the board</h2><nav class="jump" aria-label="Menu sections"><a href="#breakfast">Breakfast</a><a href="#burgers">Burgers</a><a href="#specialties">Specialties</a><a href="#souvlaki">Souvlaki</a><a href="#chicken">Chicken and gyros</a><a href="#salads">Salads and sides</a><a href="#pies">Spinach pie and roasts</a></nav></div>
+ <div class="panels">
+ <section class="panel" id="breakfast" aria-labelledby="t-breakfast"><div class="pic"><img src="assets/m-breakfast.webp" width="960" height="600" loading="lazy" alt="The breakfast plate: eggs, bacon, home fries, toast and coffee"></div><h3 id="t-breakfast">Breakfast</h3><ul><li><span>3 eggs with ham, bacon or sausage, hash browns and toast, before 11 am</span><b>7.99</b></li><li><span>2 eggs with ham, bacon or sausage, hash browns and toast</span><b>7.99</b></li><li><span>Western omelette</span><b>10.75</b></li><li><span>Peameal bacon and eggs, home fries and toast</span><b>10.99</b></li></ul></section>
+ <section class="panel" id="burgers" aria-labelledby="t-burgers"><div class="pic"><img src="assets/m-burger.webp" width="960" height="600" loading="lazy" alt="Billy's burger with tomato, onion and pickles on a sesame bun"></div><h3 id="t-burgers">Burgers</h3><ul><li><span>Billy's double burger with fries</span><b>13.95</b></li><li><span>Hamburger, 6 oz</span><b>7.75</b></li><li><span>Cheeseburger, 6 oz</span><b>7.95</b></li><li><span>Bacon burger</span><b>8.49</b></li><li><span>Peameal bacon on a kaiser</span><b>9.25</b></li><li><span>Cheese omelette</span><b>9.75</b></li></ul></section>
+ <section class="panel" id="specialties" aria-labelledby="t-specialties"><h3 id="t-specialties">Specialties</h3><ul><li><span>BBQ chicken breast dinner</span><b>12.99</b></li><li><span>Chicken fingers with fries</span><b>11.99</b></li><li><span>1 lb chicken wings and fries</span><b>11.99</b></li><li><span>Steak on a kaiser with fries</span><b>12.49</b></li><li><span>Veal on a kaiser with fries</span><b>9.25</b></li><li><span>Club house sandwich</span><b>12.25</b></li><li><span>Chicken breast on a bun</span><b>10.99</b></li><li><span>Fish and chips</span><b>15.99</b></li><li><span>Grilled cheese</span><b>5.75</b></li></ul><h3>Beverages</h3><ul><li><span>Soft drinks</span><b>1.69</b><b>2.79</b></li><li><span>Coffee or tea</span><b>1.50</b><b>1.99</b></li><li><span>Milk</span><b>1.95</b><b>2.99</b></li></ul></section>
+ <section class="panel" id="souvlaki" aria-labelledby="t-souvlaki"><div class="pic"><img src="assets/m-souvlaki.webp" width="960" height="600" loading="lazy" alt="Souvlaki dinner: grilled meat on a stick over rice with Greek salad"></div><h3 id="t-souvlaki">Souvlaki</h3><ul><li><span>Souvlaki dinner</span><b>10.75</b></li><li><span>Souvlaki on a pita with salad</span><b>9.75</b></li><li><span>Souvlaki on a bun or pita</span><b>7.75</b></li><li><span>Souvlaki on a stick</span><b>4.99</b></li><li><span>Onion rings</span><b>5.99</b><b>7.99</b></li><li><span>French fries</span><b>4.99</b><b>6.25</b></li><li><span>Gravy</span><b>1.85</b><b>3.99</b></li></ul></section>
+ <section class="panel" id="chicken" aria-labelledby="t-chicken"><div class="pic"><img src="assets/m-chicken.webp" width="960" height="600" loading="lazy" alt="Chicken souvlaki on a pita with Greek salad"></div><h3 id="t-chicken">Chicken and gyros</h3><ul><li><span>Chicken souvlaki on a pita and salad</span><b>10.25</b></li><li><span>Chicken souvlaki dinner</span><b>11.75</b></li><li><span>Chicken souvlaki on a bun</span><b>7.75</b></li><li><span>Gyros dinner</span><b>11.99</b></li><li><span>Gyros on pita and salad</span><b>10.99</b></li><li><span>Gyros on pita</span><b>7.50</b></li></ul></section>
+ <section class="panel" id="salads" aria-labelledby="t-salads"><div class="pic"><img src="assets/m-salads.webp" width="960" height="600" loading="lazy" alt="Three plates of salad with red peppers"></div><h3 id="t-salads">Salads and sides</h3><ul><li><span>Greek salad</span><b>6.50</b><b>7.75</b><b>8.99</b></li><li><span>Caesar salad</span><b>7.99</b><b>9.25</b></li><li><span>Rice and salad</span><b>7.99</b><b>9.25</b></li><li><span>Garlic bread</span><b>3.59</b></li><li><span>Toast with jam and butter</span><b>1.99</b></li><li><span>Iced tea</span><b>2.25</b><b>2.75</b></li></ul></section>
+ <section class="panel" id="pies" aria-labelledby="t-pies"><div class="pic"><img src="assets/m-pie.webp" width="960" height="600" loading="lazy" alt="A square of spinach pie with salad on an oval plate"></div><h3 id="t-pies">Spinach pie and roasts</h3><ul><li><span>Spinach pie with rice and salad</span><b>11.25</b></li><li><span>Spinach pie with salad</span><b>9.99</b></li><li><span>Spinach pie</span><b>6.25</b></li><li><span>Roast chicken with rice and Greek salad</span><b>11.25</b></li><li><span>Roast lamb with roast potatoes, rice and salad</span><b>19.95</b></li><li><span>Order of rice or roast potato</span><b>7.99</b><b>9.25</b></li></ul></section>
+ <aside class="wall"><div class="scrap"><p>Sorry, no free coffee refills</p><svg viewBox="0 0 120 104" aria-hidden="true"><path d="M18 26c1 26 4 48 14 60 12 6 34 6 46 0 9-12 13-34 13-60M18 26c12 7 60 7 73 0M18 26c13-8 60-8 73 0M90 38c17-4 25 5 21 18-3 12-14 18-27 17M42 48v7M66 48v7M42 73c6-9 19-9 25 0M46 14c-4-4 4-6 0-11M62 14c-4-4 4-6 0-11"></path></svg></div></aside></div>
+</section>
+
+<section class="find" id="find" aria-labelledby="h-f"><div class="in">
+ <div><h2 id="h-f">748 Dovercourt Road</h2><p class="lead">Just south of Bloor, a short walk from Ossington station. Open since 1979, says blogTO.</p>
+ <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Billy%27s+Souvlaki+Place+748+Dovercourt+Rd+Toronto">Get directions</a><a class="btn line" href="tel:+14165550142">Call (416) 555-0142</a></div></div>
+ <dl><div><dt>Every day</dt><dd>9 am to 9 pm</dd></div><div><dt>Right now</dt><dd data-shop="">9 am to 9 pm</dd></div><div><dt>Eat in</dt><dd>Blue seats, checkerboard floor</dd></div><div><dt>Take out</dt><dd>Call ahead and pick up</dd></div></dl></div>
+ <div class="floor" aria-hidden="true"></div>
+</section>
+</main>
+
+
+
+<footer class="live-end"><p>This is a design concept by baocreates, not the official website. Billy's Souvlaki Place did not order it. The pictures are drawn for this demo, and prices and hours may have changed.</p></footer><script src="../live.js" defer="" data-at=".special, .ticket, .card, .window form" data-ru="Обведите свой завтрак" data-en="Circle your breakfast"></script></body></html>

@@ -1,0 +1,14 @@
+/* Added to every concept page that opens inside the portfolio */
+html{scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+.framed>body>.note{display:none!important}
+.live-end{padding:40px 24px 56px;background:#10131c;color:#fff;font:400 16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.live-end p{max-width:46em;margin:0 auto}
+.live-toast{position:fixed;z-index:2147483000;left:50%;bottom:22px;max-width:calc(100% - 32px);transform:translate(-50%,24px);padding:12px 18px;border-radius:14px;background:#10131c;color:#fff;font:500 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .3s cubic-bezier(.2,.9,.3,1)}
+.live-toast.on{opacity:1;transform:translate(-50%,0)}
+.live-ask{position:absolute;z-index:2147482000;left:0;top:0;display:flex;align-items:center;gap:9px;margin:0;padding:9px 16px 9px 11px;border:0;border-radius:99px;background:#fff;color:#10131c;font:600 15px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;white-space:nowrap;box-shadow:0 8px 30px #0006;pointer-events:none;animation:live-in .5s cubic-bezier(.2,1.4,.4,1) both}
+.live-ask i{width:14px;height:14px;border-radius:50%;background:#f0381f;animation:live-dot 1.6s infinite}
+.live-ask.off{opacity:0;transition:opacity .25s}
+@keyframes live-in{from{opacity:0;scale:.7}}
+@keyframes live-dot{0%{box-shadow:0 0 0 0 #f0381f99}70%,100%{box-shadow:0 0 0 12px #f0381f00}}
+@media(prefers-reduced-motion:reduce){.live-ask,.live-ask i{animation:none}}
