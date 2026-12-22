@@ -1,5 +1,5 @@
 (()=>{
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)'),small=matchMedia('(max-width:920px)');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)'),small=matchMedia('(max-width:1160px)');
 const shop=$('.shop'),lamp=$('.lamp'),gf=$('#gf'),ge=$('#ge'),gr=$('#gr'),alt=$('#alt'),rows=$$('.row');
 const SAY={'iced-strawberry-matcha':'“That one’s a favorite here,” says the café.',macchiato:'The signature. It comes in layers.',latte:'“The best latte in Brockton Village,” says a Google review.','flat-white':'The price on the wall lost a digit. Ask at the till.','hot-chocolate':'The price on the wall lost a digit. Ask at the till.'};
 const info=k=>{const r=$(`input[value="${k}"]`)?.closest('.row');return r&&{r,n:r.querySelector('.n').textContent,p:r.querySelector('.p').textContent}};
