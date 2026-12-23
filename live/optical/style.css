@@ -59,3 +59,9 @@ address{font-style:normal;font-weight:700;margin-top:18px}
 }
 @media (min-width:860px) and (max-width:1060px){.top nav{gap:18px;font-size:16px}.brand{font-size:22px}.call{font-size:16px}.top{padding-inline:20px}.chart{padding-inline:20px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* e-mail: a tap copies the address */
+.cpm{position:relative;display:inline-flex;align-items:center;gap:.45em;max-width:100%;margin:0;padding:8px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-user-select:text;user-select:text}
+.cpm>span:first-child{text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}
+.cpm svg{flex:none;width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.cpm .c2,.cpm.ok .c1{display:none}.cpm.ok .c2{display:block}
+.cpm b{position:absolute;right:-6px;bottom:calc(100% - 4px);padding:7px 11px 6px;border-radius:6px;background:#171314;color:#fff;font-size:15px;font-weight:600;line-height:1.1;white-space:nowrap;opacity:0;transform:translateY(5px);transition:opacity .2s,transform .2s;pointer-events:none}.cpm.ok b{opacity:1;transform:none}

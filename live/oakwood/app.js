@@ -13,3 +13,9 @@
   const t=+p.hour*60+ +p.minute,d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday.slice(0,3)),o=d%6?7:8,n=(d+1)%7%6?7:8;
   const s=t<o*60?`Opens at ${o} am today`:t<1020?'Open now, until 5 pm':`Closed now, opens at ${n} am tomorrow`;$$('[data-open]').forEach(e=>e.textContent=s)};say();setInterval(say,60000);
 })();
+
+// e-mail: copy the address, never open a mail program
+document.querySelectorAll('.cpm').forEach(b=>{let t;const say=b.querySelector('b');b.addEventListener('click',async()=>{const a=b.dataset.mail;let ok=true;
+  try{await navigator.clipboard.writeText(a)}catch{const x=document.createElement('textarea');x.value=a;x.readOnly=true;x.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.append(x);x.select();try{ok=document.execCommand('copy')}catch{ok=false}x.remove();b.focus({preventScroll:true})}
+  if(!ok){getSelection().selectAllChildren(b.firstElementChild);return}
+  say.textContent=document.documentElement.lang==='vi'?'Đã chép':'Copied';b.classList.add('ok');clearTimeout(t);t=setTimeout(()=>{b.classList.remove('ok');say.textContent=''},1900)})});

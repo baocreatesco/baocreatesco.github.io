@@ -19,3 +19,9 @@
   const s=d==='Sun'?'Closed today, back Monday at 10 am':t<o*60?`Opens today at ${o} am`:t<c*60?`Open now, until ${c-12} pm`:sat?'Closed now, back Monday at 10 am':`Closed now, back tomorrow at ${d==='Fri'?9:10} am`;
   document.querySelectorAll('[data-open]').forEach(e=>e.textContent=s)};say();setInterval(say,60000);
 })();
+
+// e-mail: copy the address, never open a mail program
+document.querySelectorAll('.cpm').forEach(b=>{let t;const say=b.querySelector('b');b.addEventListener('click',async()=>{const a=b.dataset.mail;let ok=true;
+  try{await navigator.clipboard.writeText(a)}catch{const x=document.createElement('textarea');x.value=a;x.readOnly=true;x.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.append(x);x.select();try{ok=document.execCommand('copy')}catch{ok=false}x.remove();b.focus({preventScroll:true})}
+  if(!ok){getSelection().selectAllChildren(b.firstElementChild);return}
+  say.textContent=document.documentElement.lang==='vi'?'Đã chép':'Copied';b.classList.add('ok');clearTimeout(t);t=setTimeout(()=>{b.classList.remove('ok');say.textContent=''},1900)})});

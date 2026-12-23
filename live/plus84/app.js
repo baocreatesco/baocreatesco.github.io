@@ -72,3 +72,9 @@ const hours=()=>{const o={};new Intl.DateTimeFormat('en-CA',{timeZone:'America/T
 const say=v=>{H.lang=v?'vi':'en';$('#lang').textContent=v?'English':'Tiếng Việt';$('#lang').lang=v?'en':'vi';size()};$('#lang').addEventListener('click',()=>say(H.lang!=='vi'));
 const ready=()=>Promise.all([rings.decode().catch(()=>{}),document.fonts.ready]);if(!calm.matches)lamp('');size();ready().then(()=>{size();setTimeout(open84,250)});
 })();
+
+// e-mail: copy the address, never open a mail program
+document.querySelectorAll('.cpm').forEach(b=>{let t;const say=b.querySelector('b');b.addEventListener('click',async()=>{const a=b.dataset.mail;let ok=true;
+  try{await navigator.clipboard.writeText(a)}catch{const x=document.createElement('textarea');x.value=a;x.readOnly=true;x.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.append(x);x.select();try{ok=document.execCommand('copy')}catch{ok=false}x.remove();b.focus({preventScroll:true})}
+  if(!ok){getSelection().selectAllChildren(b.firstElementChild);return}
+  say.textContent=document.documentElement.lang==='vi'?'Đã chép':'Copied';b.classList.add('ok');clearTimeout(t);t=setTimeout(()=>{b.classList.remove('ok');say.textContent=''},1900)})});
