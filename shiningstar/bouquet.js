@@ -52,11 +52,11 @@ class Bouquet{
   if(w>.01){pan(true)}
   this.bow(Tp,S,w);fl.forEach(o=>{if(o.h.dl<=0)put(o);else o.h.sx=null});
   for(const g of this.gone)this.sprite(g.k,g.x,g.y,g.a,g.i,S*g.z,0,cl(1.6-g.l,0,1));c.setTransform(1,0,0,1,0,0)}
- bow(T,S,w){const c=this.x,d=this.d,q=ss(.55,1,w)+(this.w>1?this.w-1:0)*1.5;if(!this.h.length)return;c.setTransform(d,0,0,d,T[0]*d,T[1]*d);c.lineCap='round';
-  c.fillStyle=w>.3?this.rib:'#c9a86a';c.beginPath();c.ellipse(0,0,S*.36,S*.15,0,0,7);c.fill();if(q<=.01)return;c.scale(q,q);const R=this.rib;
+ bow(T,S,w){const c=this.x,d=this.d,q=ss(.55,1,w)+(this.w>1?this.w-1:0)*1.5;const ld=Math.min(1,this.h.filter(h=>h.f>=1).length/3);if(!ld)return;c.globalAlpha=ld;c.setTransform(d,0,0,d,T[0]*d,T[1]*d);c.lineCap='round';
+  c.fillStyle=w>.3?this.rib:'#c9a86a';c.beginPath();c.ellipse(0,0,S*.36,S*.15,0,0,7);c.fill();if(q<=.01){c.globalAlpha=1;return}c.scale(q,q);const R=this.rib;
   const loop=(s,r)=>{c.save();c.rotate(r);c.scale(s,1);const g=c.createLinearGradient(0,0,S*1.25,0);g.addColorStop(0,shade(R,.55));g.addColorStop(.45,shade(R,1.05));g.addColorStop(1,shade(R,.85));c.fillStyle=g;c.beginPath();c.moveTo(0,0);c.bezierCurveTo(S*.4,-S*.75,S*1.35,-S*.75,S*1.3,-S*.1);c.bezierCurveTo(S*1.25,S*.4,S*.5,S*.25,0,0);c.fill();c.fillStyle=shade(R,.5);c.beginPath();c.moveTo(S*.22,-S*.06);c.bezierCurveTo(S*.55,-S*.42,S*1.05,-S*.42,S*1.05,-S*.12);c.bezierCurveTo(S*1,S*.12,S*.55,S*.1,S*.22,-S*.06);c.fill();c.restore()};
   const tail=(s,l)=>{c.fillStyle=shade(R,s>0?.9:.78);c.beginPath();c.moveTo(-S*.1*s,0);c.bezierCurveTo(S*.35*s,S*.5,S*.1*s,S*.9,S*.55*s,S*l);c.lineTo(S*.72*s,S*(l-.28));c.lineTo(S*.92*s,S*(l-.06));c.bezierCurveTo(S*.5*s,S*.8,S*.75*s,S*.4,S*.14*s,0);c.fill()};
-  tail(-1,1.7);tail(1,1.95);loop(-1,.12);loop(1,-.12);c.fillStyle=shade(R,1.12);c.beginPath();c.ellipse(0,-S*.02,S*.2,S*.17,0,0,7);c.fill()}
+  tail(-1,1.7);tail(1,1.95);loop(-1,.12);loop(1,-.12);c.fillStyle=shade(R,1.12);c.beginPath();c.ellipse(0,-S*.02,S*.2,S*.17,0,0,7);c.fill();c.globalAlpha=1}
  hit(x,y){let b=null,bd=1e9;for(const h of this.h){if(h.f<1||h.sx==null)continue;const d=Math.hypot(h.sx+Math.sin(h.sa)*this.S*(h.sp?1.4:.25)-x,h.sy-Math.cos(h.sa)*this.S*(h.sp?1.4:.25)-y)*(h.sp?1.25:1);if(d<bd){bd=d;b=h}}return bd<this.S*1.15?b:null}
 }
 const HX={};function shade(h,l){const a=HX[h]||(HX[h]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)));const m=l>1?0:1-l;return`rgb(${a.map((v,i)=>Math.round(l>1?v+(255-v)*(l-1)*1.5:v*(1-m*[.92,1.04,.94][i]))).join()})`}
