@@ -40,3 +40,4 @@ h1,h2,h3,p,ul,table{margin:0;padding:0}ul{list-style:none}h1,h2,h3{font-family:C
 .eh,.ls,.go{grid-template-columns:minmax(0,1fr)}.es{min-height:86svh}}
 @media(min-width:620px) and (max-width:899px){.ls{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important}html{scroll-behavior:auto}}
+@media(min-width:900px) and (max-width:1200px){.eh h2{font-size:6.6vw}}
