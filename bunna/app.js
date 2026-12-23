@@ -79,3 +79,6 @@ const clock=()=>{
 };
 clock();setInterval(clock,30000);
 })();
+
+// Safari draws the shadow of a picture that has not loaded yet as a dark box in the corner: shadows wait for their pictures
+document.querySelectorAll('img[loading=lazy]').forEach(i=>{if(i.complete&&i.naturalWidth)return;i.style.filter='none';i.addEventListener('load',()=>{i.style.filter=''},{once:true})});

@@ -70,3 +70,6 @@ $$('[name=dosa]').forEach((i,n)=>{i.closest('label').addEventListener('pointeren
  box.addEventListener('pointerdown',e=>{if(calm||!started)return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;for(const o of B){const d=Math.hypot(o.x-x,o.y-y);if(d<R*4){const p=1-d/(R*4);o.vy-=13*p;o.vx+=(o.x-x)/(d||1)*7*p;o.va+=(o.x>x?1:-1)*.12*p}}go()});
 }
 })();
+
+// Safari draws the shadow of a picture that has not loaded yet as a dark box in the corner: shadows wait for their pictures
+document.querySelectorAll('img[loading=lazy]').forEach(i=>{if(i.complete&&i.naturalWidth)return;i.style.filter='none';i.addEventListener('load',()=>{i.style.filter=''},{once:true})});
