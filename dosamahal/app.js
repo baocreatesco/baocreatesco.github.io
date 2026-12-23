@@ -71,5 +71,7 @@ $$('[name=dosa]').forEach((i,n)=>{i.closest('label').addEventListener('pointeren
 }
 })();
 
-// Safari draws the shadow of a picture that has not loaded yet as a dark box in the corner: shadows wait for their pictures
-document.querySelectorAll('img[loading=lazy]').forEach(i=>{if(i.complete&&i.naturalWidth)return;i.style.filter='none';i.addEventListener('load',()=>{i.style.filter=''},{once:true})});
+// Safari can draw the shadow of a picture that is off the screen as a dark box in the corner: only pictures on the screen keep their shadows
+{const shade=(e,on)=>{e.style.filter=on?'':'none'},io=new IntersectionObserver(l=>l.forEach(x=>shade(x.target,x.isIntersecting)),{rootMargin:'40px'});
+const watch=()=>document.querySelectorAll('.food img,.round,.bits img,.strip img,.spin img,.glasses img').forEach(e=>{const r=e.getBoundingClientRect();shade(e,r.bottom>-40&&r.top<innerHeight+40);io.observe(e)});
+watch();new MutationObserver(watch).observe(document.querySelector('.hero')||document.body,{childList:true,subtree:true})}
