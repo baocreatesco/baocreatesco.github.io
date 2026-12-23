@@ -87,7 +87,7 @@ export function render(root) {
     progress,
     blockChips,
     cardsWrap,
-    state.lessonsDone["6.4"] ? repeatCard() : null
+    state.lessonsDone["6.4"] ? repeatCard() : ""
   );
 }
 
