@@ -76,6 +76,6 @@ footer{background:var(--n);color:#fff;padding:30px clamp(18px,5vw,80px)}footer p
 .door:after{content:'';position:absolute;left:12%;right:12%;bottom:6%;height:22%;background:#e2ab12;box-shadow:inset 5px 5px 0 #a87a06,inset -5px -5px 0 #ffd95a}
 .door u{position:absolute;right:3.2%;top:52%;width:5.6%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff,#dfe5ea 30%,#7f8b95 75%,#59636c);box-shadow:-3px 6px 8px #0006}
 .door em{position:absolute;left:0;right:0;top:20%;text-align:center;font:400 clamp(6rem,17vw,15rem)/1 CC;color:var(--y);font-variation-settings:'YEAR' 1979}
-.rev b{font-size:clamp(3.2rem,6vw,5.6rem)!important;min-width:0!important;width:2.3em;white-space:nowrap}
+.rev b{font-size:clamp(3.2rem,6vw,5.6rem)!important;min-width:0!important;width:2.55em;white-space:nowrap}
 @media(max-width:899px){.frame{height:auto}.steam i{width:34%}}
 @media(prefers-reduced-motion:reduce){.steam,.door{display:none}}
