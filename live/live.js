@@ -8,15 +8,6 @@
   const ru = new URLSearchParams(location.search).get('l') === 'ru';
   const tell = (msg) => framed && window.parent.postMessage({ live: true, ...msg }, location.origin);
 
-  // Safari's engine paints a dark patch in the corner of the page for a picture that has a shadow
-  // and has not loaded yet: the shadow waits for the picture
-  document.querySelectorAll('img[loading="lazy"]').forEach((img) => {
-    if (img.complete && img.naturalWidth) return;
-    const was = img.style.filter;
-    img.style.filter = 'none';
-    img.addEventListener('load', () => (img.style.filter = was), { once: true });
-  });
-
   const toast = Object.assign(document.createElement('div'), { className: 'live-toast' });
   toast.setAttribute('role', 'status');
   document.body.append(toast);

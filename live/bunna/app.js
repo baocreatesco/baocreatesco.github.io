@@ -79,3 +79,7 @@ const clock=()=>{
 };
 clock();setInterval(clock,30000);
 })();
+
+// Safari can draw the shadow of a picture that is off the screen as a dark box in the corner: only pictures on the screen keep their shadows
+{const shade=(e,on)=>{e.style.filter=on?'':'none'},io=new IntersectionObserver(l=>l.forEach(x=>shade(x.target,x.isIntersecting)),{rootMargin:'40px'});
+document.querySelectorAll('.far svg,.lamp svg,.box li img').forEach(e=>{const r=e.getBoundingClientRect();shade(e,r.bottom>-40&&r.top<innerHeight+40);io.observe(e)})}
