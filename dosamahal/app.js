@@ -7,11 +7,11 @@ const SPRING='cubic-bezier(.25,1.35,.45,1)';
 // ---- the poster ----
 const today=$('.today'),food=$('#food'),bits=$('#bits'),word=$('#word');
 // x, y in %, size, turn, blur, depth: near things are big, soft and move a lot
-const AT=[[42.5,92,6,-30,0,-26],[46,84,8,40,0,-20],[27,17.5,7,75,.4,-10],[50,65,7,-12,0,-30],[52,19,6,140,.6,-9],[75,17.5,8,20,0,-14],[96.5,40,12,-50,0,-38],[60,87,9,95,0,-28],[98,72,22,15,3.5,-70],[-3.5,22,17,110,3.5,-64],[79,88,7,-80,0,-34]];
-const AM=[[15,47,10,-30,0,-14],[89,47,9,40,0,-12],[42,56,8,75,0,-8],[80,33.5,8,-12,0,-10],[95,15.5,9,140,0,-12],[4,17,7,20,.4,-8],[72,58,7,-50,0,-14],[101,30,15,95,2.5,-26],[-1,34,14,15,2.5,-26]];
+const AT=[[68,86,8,40,0,-20],[27,17.5,7,75,.4,-10],[53,66,7,-12,0,-30],[52,19,6,140,.6,-9],[75,17.5,8,20,0,-14],[96.5,40,12,-50,0,-38],[76.5,91,8,95,0,-28],[98,72,22,15,3.5,-70],[-3.5,22,17,110,3.5,-64],[86,87,7,-80,0,-34]];
+const AM=[[12,42,8,-30,0,-14],[62,16,6,40,0,-9],[84,31,7,-12,0,-10],[95,15.5,9,140,0,-12],[4,17,7,20,.4,-8],[101,30,15,95,2.5,-26],[-1,34,14,15,2.5,-26]];
 const MIX={mon:['spinach','spinach','potato'],tue:['mint','garlic','mint','potato'],wed:['chilli','chilli','potato','curry'],thu:['cheese','potato','cheese'],fri:['coriander','chilli','curry'],sat:['garlic','garlic','curry','potato']};
 let day='',job=0;
-const strew=(d,burst)=>{const A=(small.matches?AM:AT).filter(([x,y])=>d!=='fri'||(small.matches?y<30||x<0:x<50||x>94||y<20));bits.replaceChildren(...A.map(([x,y,s,r,b,z],k)=>{const i=document.createElement('i'),m=new Image();m.src=`assets/s/${MIX[d][k%MIX[d].length]}.webp`;m.alt='';for(const[n,v]of Object.entries({x,y,s,r,b,d:z,k:k%6}))i.style.setProperty('--'+n,v);i.append(m);
+const strew=(d,burst)=>{const A=(small.matches?AM:AT).filter(([x,y])=>(x!==53||innerWidth>1050)&&(d!=='fri'||(small.matches?y<30||x<0:x<50||x>94||y<20)));bits.replaceChildren(...A.map(([x,y,s,r,b,z],k)=>{const i=document.createElement('i'),m=new Image();m.src=`assets/s/${MIX[d][k%MIX[d].length]}.webp`;m.alt='';for(const[n,v]of Object.entries({x,y,s,r,b,d:z,k:k%6}))i.style.setProperty('--'+n,v);i.append(m);
  if(burst&&!calm)i.animate([{left:'50%',top:small.matches?'38%':'52%',scale:.1,rotate:-200+k*40+'deg',opacity:0},{opacity:1,offset:.2},{}],{duration:900+k*45,easing:'cubic-bezier(.15,.9,.25,1)',delay:120,fill:'backwards'});return i}))};
 const setDay=async(k,from)=>{
  if(k===day)return;const was=day,id=++job,o=$(`[name=day][value=${k}]`),D=o.dataset,thali=D.img==='thali',src=thali?'assets/t/traditional.webp':dosa(D.img);day=k;const im=await load(src);if(id!==job)return;
@@ -23,7 +23,7 @@ const setDay=async(k,from)=>{
  // one dosa rolls off the right, the next one rolls in from the left
  food.querySelectorAll('img').forEach(e=>{if(!was||calm)return e.remove();e.getAnimations().forEach(a=>a.cancel());e.animate([{transform:'none'},{transform:'translateX(115%) rotate(9deg)'}],{duration:420,easing:'cubic-bezier(.6,0,.9,.6)',fill:'forwards'}).onfinish=()=>e.remove()});
  im.alt='';const put=()=>{if(id!==job)return;food.classList.toggle('th',thali);food.append(im);if(!calm)im.animate([{transform:'translateX(-112%) rotate(-10deg)'},{transform:'none'}],{duration:760,easing:'cubic-bezier(.2,1.12,.4,1)'});strew(k,true)};was&&!calm?setTimeout(put,300):put();
- $('#dish').textContent=D.name;$('#more').textContent=D.more;const now=k===real;$('#when').textContent=now?(sunday?'Closed today. Monday’s special':'Today’s special'):`${D.full}’s special`;$('#reg').textContent=`instead of $14.99, all day ${D.full}.`;
+ $('#dish').textContent=D.name;$('#more').textContent=D.more;const now=k===real;$('#when').textContent=now?(sunday?'Closed today. Monday’s special':'Today’s special'):`${D.full}’s special`;$('#allday').textContent=`, all day ${D.full}`;
 };
 
 // Toronto's clock decides what's on the poster and whether they're open
