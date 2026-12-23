@@ -1,0 +1,387 @@
+/* ============ Экраны и переходы вкладок ============ */
+.screen {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 24px;
+  opacity: 0;
+  transform: translateX(14px);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.screen.active {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.screen.leave-left { transform: translateX(-14px); }
+
+.screen > * + * { margin-top: 12px; }
+
+/* ============ Таб-бар ============ */
+#tabbar {
+  flex-shrink: 0;
+  display: flex;
+  background: var(--tabbar-bg);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border-top: 0.5px solid var(--sep);
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  z-index: 30;
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 0;
+  min-height: 48px;
+  color: var(--text3);
+  font-size: 10.5px;
+  font-weight: 600;
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.tab:active { transform: scale(0.94); }
+.tab.active { color: var(--accent); }
+.tab svg { width: 25px; height: 25px; }
+
+/* ============ Шапки экранов ============ */
+.screen-title {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  padding: 6px 2px 2px;
+}
+
+/* Планер: шапка с неделей */
+.planner-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0 2px;
+}
+
+.planner-nav__arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.planner-nav__arrow:active { transform: scale(0.9); background: var(--accent-tint); }
+.planner-nav__arrow svg { width: 20px; height: 20px; }
+
+.planner-nav__label {
+  font-size: 20px;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 10px;
+  transition: transform 0.15s ease;
+  position: relative;
+}
+
+/* Тап-зона заголовка недели ≥44px */
+.planner-nav__label::after {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+
+.planner-nav__label:active { transform: scale(0.96); }
+.planner-nav__label .off-week { color: var(--accent); font-weight: 700; }
+
+.planner-nav__gear {
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text2);
+  transition: transform 0.2s ease;
+}
+
+.planner-nav__gear:active { transform: scale(0.9) rotate(30deg); }
+.planner-nav__gear svg { width: 23px; height: 23px; }
+
+/* ============ Карточка прогресса недели ============ */
+.wp-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.wp-pts { font-size: 19px; font-weight: 800; }
+.wp-streak { font-size: 13.5px; font-weight: 600; color: var(--text2); white-space: nowrap; }
+
+.wp-caption { margin-top: 9px; font-size: 13px; color: var(--text2); }
+
+.wp-program {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 0.5px solid var(--sep);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text2);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wp-program .next-id { color: var(--accent); }
+
+/* ============ Список дней ============ */
+.day-list { padding: 2px 14px; }
+
+.day-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 56px;
+  padding: 7px 0;
+  cursor: pointer;
+}
+
+.day-row + .day-row { border-top: 0.5px solid var(--sep); }
+
+.day-date {
+  width: 46px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.12;
+}
+
+.day-date .dow { font-size: 12px; font-weight: 700; color: var(--text2); text-transform: uppercase; }
+.day-date .dnum { font-size: 16px; font-weight: 700; color: var(--text2); }
+
+.day-row.today .day-date .dow { color: var(--accent); }
+
+.day-row.today .day-date .dnum {
+  color: var(--on-accent);
+  background: var(--accent);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.day-chips {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.day-end {
+  flex-shrink: 0;
+  width: 24px;
+  display: flex;
+  justify-content: center;
+  color: var(--text3);
+}
+
+.day-end .done-check { color: var(--c-green-t); }
+.day-end svg { width: 16px; height: 16px; }
+
+/* ============ Шторка дня ============ */
+.ds-section { margin-top: 14px; }
+.ds-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text3);
+  margin-bottom: 7px;
+}
+
+.ds-level-info { margin-top: 8px; font-size: 13.5px; color: var(--text2); line-height: 1.45; }
+.ds-level-info b { color: var(--text); }
+
+.ds-plan-hint {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.ds-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.lesson-card { margin-top: 8px; }
+.lc-label { font-size: 12px; font-weight: 700; color: var(--text3); text-transform: uppercase; letter-spacing: 0.4px; }
+.lc-title { font-size: 16px; font-weight: 700; margin-top: 3px; }
+.lc-sub { font-size: 13px; color: var(--text2); margin-top: 1px; }
+.lc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+/* Пикер уроков */
+.lp-block-title { font-size: 13px; font-weight: 700; color: var(--text2); margin: 12px 2px 4px; }
+.lp-row { width: 100%; text-align: left; }
+.lp-row .lp-id { font-weight: 700; color: var(--accent); width: 34px; flex-shrink: 0; }
+.lp-row .lp-name { flex: 1; font-size: 15px; min-width: 0; }
+.lp-row .lp-done { color: var(--c-green-t); flex-shrink: 0; }
+.lp-row.current .lp-name { color: var(--accent); font-weight: 700; }
+
+/* ============ Программа ============ */
+.prog-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.prog-percent { font-size: 14px; font-weight: 700; color: var(--text2); }
+
+.block-chips { display: flex; gap: 7px; overflow-x: auto; padding: 2px; scrollbar-width: none; }
+.block-chips::-webkit-scrollbar { display: none; }
+
+.block-chip {
+  min-width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--card);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text2);
+  flex-shrink: 0;
+  transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.block-chip:active { transform: scale(0.93); }
+.block-chip.active { background: var(--accent); color: var(--on-accent); }
+.block-chip .bc-done { display: block; font-size: 10px; font-weight: 600; opacity: 0.75; line-height: 1; }
+
+.block-theme { display: flex; align-items: baseline; justify-content: space-between; padding: 2px 4px; }
+.block-theme h2 { font-size: 18px; font-weight: 800; }
+
+.lesson-row { padding: 0; overflow: hidden; }
+
+.lesson-row__head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 14px;
+  cursor: pointer;
+}
+
+.lesson-row__id { font-weight: 800; color: var(--accent); width: 32px; flex-shrink: 0; }
+.lesson-row__title { flex: 1; font-size: 15px; font-weight: 600; min-width: 0; }
+.lesson-row__chev { color: var(--text3); transition: transform 0.2s ease; flex-shrink: 0; }
+.lesson-row.expanded .lesson-row__chev { transform: rotate(90deg); }
+.lesson-row__chev svg { width: 15px; height: 15px; }
+
+.lesson-row__body { padding: 0 14px 13px 57px; }
+.lesson-detail { font-size: 13.5px; color: var(--text2); margin-top: 5px; line-height: 1.45; }
+.lesson-detail b { color: var(--text); font-weight: 650; }
+
+.repeat-card .rc-desc { font-size: 13.5px; color: var(--text2); margin-top: 5px; line-height: 1.45; }
+.repeat-card .block-chips { margin-top: 11px; }
+
+/* ============ Система ============ */
+.sys-card h2 { font-size: 17px; font-weight: 800; margin-bottom: 9px; }
+
+.sys-item { padding: 8px 0; font-size: 14px; line-height: 1.5; color: var(--text2); }
+.sys-item + .sys-item { border-top: 0.5px solid var(--sep); }
+.sys-item b { color: var(--text); }
+.sys-item .pts { font-weight: 700; }
+
+.sys-note {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--card2);
+  font-size: 13.5px;
+  color: var(--text2);
+  line-height: 1.45;
+}
+
+.rank-table { margin-top: 4px; }
+
+.rank-row {
+  display: flex;
+  gap: 10px;
+  padding: 7px 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.rank-row + .rank-row { border-top: 0.5px solid var(--sep); }
+.rank-row .rr-pts { width: 44px; flex-shrink: 0; font-weight: 800; color: var(--accent); }
+.rank-row.zero .rr-pts { color: var(--text3); }
+.rank-row .rr-name { font-weight: 700; }
+.rank-row .rr-desc { color: var(--text2); font-size: 13.5px; }
+
+.scen-row { display: flex; gap: 10px; padding: 7px 0; font-size: 13.5px; line-height: 1.45; }
+.scen-row + .scen-row { border-top: 0.5px solid var(--sep); }
+.scen-row .sc-if { flex: 1.1; font-weight: 650; }
+.scen-row .sc-then { flex: 1.6; color: var(--text2); }
+
+/* ============ Extra ============ */
+.tip-row { display: flex; gap: 10px; padding: 8px 0; font-size: 14px; line-height: 1.5; color: var(--text2); }
+.tip-row + .tip-row { border-top: 0.5px solid var(--sep); }
+.tip-row .tip-dot { color: var(--accent); font-weight: 800; flex-shrink: 0; }
+
+.cl-row { align-items: flex-start; cursor: pointer; }
+.cl-row .check { margin-top: 2px; }
+.cl-text { flex: 1; font-size: 14px; line-height: 1.5; }
+.cl-text.done { color: var(--text3); text-decoration: line-through; }
+.cl-num { font-weight: 700; color: var(--accent); }
+
+/* ============ Настройки ============ */
+.set-section { margin-top: 18px; }
+.set-section:first-child { margin-top: 4px; }
+
+.set-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text3);
+  margin-bottom: 8px;
+  padding-left: 2px;
+}
+
+.set-card { background: var(--card2); border-radius: 14px; padding: 4px 12px; }
+.set-card .list-row { min-height: 46px; }
+.set-card .field { background: var(--card); }
+
+.set-grid { display: flex; flex-direction: column; gap: 8px; padding: 10px 0; }
+.set-grid + .set-grid { border-top: 0.5px solid var(--sep); }
+.set-grid__row { display: flex; gap: 8px; align-items: center; }
+
+.set-del {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--danger-tint);
+  color: var(--danger);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 16px;
+  font-weight: 700;
+  position: relative;
+}
+
+.set-del::after { content: ""; position: absolute; inset: -7px; }
+
+.set-hint { font-size: 12px; color: var(--text3); margin-top: 6px; padding-left: 2px; line-height: 1.4; }
+
+/* ============ Разное ============ */
+.empty-note { text-align: center; color: var(--text3); font-size: 13.5px; padding: 10px; }

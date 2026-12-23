@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<script src="../../app.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>9:41 — источники</title>
+<meta name="description" content="Откуда факты в выпусках канала 9:41.">
+<meta name="theme-color" content="#0b0b1a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%230b0b1a'/%3E%3Crect x='3' y='1' width='10' height='14' fill='%23ff9230'/%3E%3Crect x='4' y='3' width='8' height='9' fill='%23141428'/%3E%3Crect x='5' y='6' width='2' height='3' fill='%23fff'/%3E%3Crect x='9' y='6' width='2' height='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/PressStart2P-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="ph">
+  <a class="back" id="back" href="../" data-i18n="back">← 9:41</a>
+  <h1>9:41</h1>
+  <h2 data-i18n="title">Источники</h2>
+  <p class="lead" data-i18n="lead">Откуда факты в каждом выпуске.</p>
+  <section class="ep" id="01" aria-labelledby="ep01">
+    <h3 id="ep01" data-i18n="ep01">Выпуск 1. Почему в рекламе айфона всегда 9:41</h3>
+    <ul>
+      <li>
+        <a href="https://secretlab.com.au/ipad-day-941-am">secretlab.com.au/ipad-day-941-am</a>
+        <span class="what" data-i18n="ep01a">Secret Lab, «iPad Day: 9:41 AM»</span>
+      </li>
+    </ul>
+  </section>
+</main>
+<script>
+// Язык — по той же метке ?s=, что и на главной: кончается на -en — по-английски.
+(function () {
+  var s = new URLSearchParams(location.search).get('s') || '';
+  if (s) document.getElementById('back').href = '../?s=' + encodeURIComponent(s);
+  if (!/-en$/.test(s)) return;
+  var EN = {
+    back: '← 9:41',
+    title: 'Sources',
+    lead: 'Where the facts in each episode come from.',
+    ep01: 'Episode 1. Why iPhone ads always show 9:41',
+    ep01a: 'Secret Lab, “iPad Day: 9:41 AM”'
+  };
+  document.documentElement.lang = 'en';
+  document.title = '9:41 — sources';
+  document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = EN[el.getAttribute('data-i18n')]; });
+})();
+</script>
+</body>
+</html>

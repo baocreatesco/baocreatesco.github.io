@@ -1,0 +1,91 @@
+/* 9:41 — pixel style of the channel: night #0b0b1a, amber #ff9230, cream #ffe9c2. */
+@font-face {
+  font-family: 'Press Start 2P';
+  src: url('fonts/PressStart2P-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+:root {
+  --night: #0b0b1a;
+  --panel: #10102a;
+  --button: #14143a;
+  --edge: #34348a;
+  --shadow: #05050d;
+  --amber: #ff9230;
+  --cream: #ffe9c2;
+  --teal: #2ec4b6;
+  --text-2: #b9bfd9;
+  --text-3: #9a9fc0;
+  --px: 'Press Start 2P', ui-monospace, monospace;
+  --sys: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--night);
+  color: var(--cream);
+  font: 17px/1.35 var(--sys);
+  display: flex;
+  justify-content: center;
+}
+.ph {
+  width: 100%;
+  max-width: 440px;
+  padding: max(24px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
+}
+/* On a wide screen the column is the phone of the board: a cream frame with a hard shadow. */
+@media (min-width: 600px) and (min-height: 700px) {
+  body { align-items: center; padding: 40px 0; }
+  .ph { border: 8px solid var(--cream); background: var(--panel); box-shadow: 10px 10px 0 var(--shadow); padding: 28px 24px 32px; }
+}
+.hero { display: flex; gap: 16px; align-items: center; margin-bottom: 6px; }
+.hero canvas { width: 88px; height: 120px; image-rendering: pixelated; image-rendering: crisp-edges; flex: none; }
+h1 { font: 44px/1 var(--px); color: var(--amber); letter-spacing: 0; }
+.tag { font-size: 18px; line-height: 1.3; margin-top: 12px; color: var(--cream); }
+.btn {
+  display: block;
+  border: 4px solid var(--cream);
+  padding: 16px;
+  margin-top: 16px;
+  background: var(--button);
+  box-shadow: 5px 5px 0 var(--shadow);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 80ms steps(2), box-shadow 80ms steps(2);
+}
+.btn b { font: 15px/1.4 var(--px); color: #fff; display: block; margin-bottom: 8px; text-transform: uppercase; }
+.btn span { font-size: 16px; color: var(--text-2); display: block; }
+.btn.main { background: var(--amber); border-color: #fff; }
+.btn.main b { color: var(--night); }
+.btn.main span { color: #3a1c00; }
+.btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--shadow); }
+@media (hover: hover) {
+  .btn:hover { border-color: var(--amber); }
+  .btn.main:hover { border-color: var(--cream); }
+}
+a:focus-visible { outline: 4px solid var(--teal); outline-offset: 4px; }
+.foot { font: 10px/1.8 var(--px); color: var(--text-3); margin-top: 28px; }
+/* Sources */
+.back { display: inline-flex; align-items: center; min-height: 44px; font: 12px var(--px); color: var(--amber); text-decoration: none; }
+h2 { font: 18px/1.5 var(--px); color: var(--amber); margin: 18px 0 6px; }
+.lead { color: var(--text-2); margin-bottom: 8px; }
+.ep { border: 4px solid var(--cream); background: var(--button); box-shadow: 5px 5px 0 var(--shadow); padding: 16px; margin-top: 18px; }
+.ep h3 { font: 13px/1.6 var(--px); color: #fff; margin-bottom: 10px; }
+.ep ul { list-style: none; }
+.ep li + li { margin-top: 10px; }
+.ep a { display: inline-block; padding: 10px 0; color: var(--teal); font-size: 16px; overflow-wrap: anywhere; }
+.ep .what { display: block; color: var(--text-2); font-size: 15px; }
+/* A short screen (360×640 and lower): the four buttons still fit in the first screen. */
+@media (max-height: 720px) and (max-width: 599px) {
+  .ph { padding-top: max(16px, env(safe-area-inset-top)); padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  .hero canvas { width: 66px; height: 90px; }
+  h1 { font-size: 36px; }
+  .tag { font-size: 16px; margin-top: 8px; }
+  .btn { margin-top: 12px; padding: 12px 14px; }
+  .btn b { margin-bottom: 6px; }
+  .btn span { font-size: 15px; }
+  .foot { margin-top: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }

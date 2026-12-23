@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<script src="../app.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>9:41 — истории про телефоны за минуту</title>
+<meta name="description" content="Канал 9:41: истории про телефоны за минуту. Проверка iPhone, Оборот, Telegram, источники выпусков.">
+<meta name="theme-color" content="#0b0b1a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%230b0b1a'/%3E%3Crect x='3' y='1' width='10' height='14' fill='%23ff9230'/%3E%3Crect x='4' y='3' width='8' height='9' fill='%23141428'/%3E%3Crect x='5' y='6' width='2' height='3' fill='%23fff'/%3E%3Crect x='9' y='6' width='2' height='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/PressStart2P-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="ph">
+  <div class="hero">
+    <canvas id="tik" width="88" height="120" role="img" aria-label="Тик, герой канала" data-i18n-label="tik"></canvas>
+    <div>
+      <h1>9:41</h1>
+      <p class="tag" data-i18n="tag">Истории про телефоны за минуту</p>
+    </div>
+  </div>
+  <nav aria-label="Ссылки" data-i18n-label="nav">
+    <a class="btn main" id="iphone" href="https://xbaox.github.io/iphone-check/">
+      <b data-i18n="iphone">Проверка iPhone</b>
+      <span data-i18n="iphoneSub">Проверь б/у телефон перед покупкой. Бесплатно, без регистрации.</span>
+    </a>
+    <a class="btn" id="oborot" href="https://xbaox.github.io/oborot/">
+      <b data-i18n="oborot">Оборот</b>
+      <span data-i18n="oborotSub">Учёт для тех, кто покупает и продаёт технику.</span>
+    </a>
+    <a class="btn" id="telegram" href="https://t.me/baocreatesapps">
+      <b>Telegram</b>
+      <span data-i18n="telegramSub">Bao apps — новости приложений.</span>
+    </a>
+    <a class="btn" id="sources" href="src/">
+      <b data-i18n="sources">Источники</b>
+      <span data-i18n="sourcesSub">Откуда факты в каждом выпуске.</span>
+    </a>
+  </nav>
+  <p class="foot">BAO APPS</p>
+</main>
+<script src="tik.js"></script>
+<script>
+// Метка ?s= (yt-ru, ig-ru, vk, yt-en, ig-en): дописывается к ссылкам на оба приложения как есть;
+// кончается на -en — страница по-английски. Ничего не хранится и никуда не отправляется.
+(function () {
+  var s = new URLSearchParams(location.search).get('s') || '';
+  var tail = s ? '?s=' + encodeURIComponent(s) : '';
+  ['iphone', 'oborot', 'sources'].forEach(function (id) {
+    var a = document.getElementById(id);
+    a.href = a.getAttribute('href') + tail;
+  });
+  if (!/-en$/.test(s)) return;
+  var EN = {
+    title: '9:41 — phone stories in a minute',
+    tag: 'Phone stories in a minute',
+    tik: 'Tik, the channel’s hero',
+    nav: 'Links',
+    iphone: 'iPhone Check',
+    iphoneSub: 'Check a used phone before you buy. Free, no sign-up.',
+    oborot: 'Oborot',
+    oborotSub: 'Bookkeeping for people who buy and sell tech.',
+    telegramSub: 'Bao apps — news about the apps.',
+    sources: 'Sources',
+    sourcesSub: 'Where the facts in each episode come from.'
+  };
+  document.documentElement.lang = 'en';
+  document.title = EN.title;
+  document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = EN[el.getAttribute('data-i18n')]; });
+  document.querySelectorAll('[data-i18n-label]').forEach(function (el) { el.setAttribute('aria-label', EN[el.getAttribute('data-i18n-label')]); });
+})();
+</script>
+</body>
+</html>

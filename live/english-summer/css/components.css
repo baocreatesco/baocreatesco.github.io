@@ -1,0 +1,430 @@
+/* ============ Карточки ============ */
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.card--inset {
+  background: var(--card2);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+/* ============ Кнопки ============ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 13px;
+  font-size: 15px;
+  font-weight: 600;
+  background: var(--accent);
+  color: var(--on-accent);
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:active { transform: scale(0.96); opacity: 0.85; }
+
+.btn--tint { background: var(--accent-tint); color: var(--accent); }
+.btn--plain { background: transparent; color: var(--accent); min-height: 44px; }
+.btn--danger { background: var(--danger-tint); color: var(--danger); }
+.btn--small { min-height: 36px; padding: 7px 12px; font-size: 14px; border-radius: 11px; position: relative; }
+.btn--block { display: flex; width: 100%; }
+
+/* Тап-зона малой кнопки ≥44px при визуальной высоте 36px */
+.btn--small::after {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+
+/* ============ Чипы ============ */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 4px 11px;
+  border-radius: 15px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1.5px solid transparent;
+  transition: transform 0.15s ease;
+  position: relative;
+}
+
+button.chip:active { transform: scale(0.94); }
+
+/* Тап-зона чипа ≥44px при визуальной высоте 30px */
+button.chip::after {
+  content: "";
+  position: absolute;
+  inset: -8px -4px;
+}
+
+.chip--ghost {
+  color: var(--text3);
+  border: 1.5px dashed var(--ghost-border);
+  background: transparent;
+  font-weight: 500;
+}
+
+.c-blue   { background: var(--c-blue-b);   color: var(--c-blue-t); }
+.c-purple { background: var(--c-purple-b); color: var(--c-purple-t); }
+.c-green  { background: var(--c-green-b);  color: var(--c-green-t); }
+.c-orange { background: var(--c-orange-b); color: var(--c-orange-t); }
+.c-pink   { background: var(--c-pink-b);   color: var(--c-pink-t); }
+.c-teal   { background: var(--c-teal-b);   color: var(--c-teal-t); }
+.c-red    { background: var(--c-red-b);    color: var(--c-red-t); }
+.c-yellow { background: var(--c-yellow-b); color: var(--c-yellow-t); }
+
+/* План: контурный чип того же цвета */
+.chip--outline.c-blue   { background: transparent; border-color: var(--c-blue-t); }
+.chip--outline.c-purple { background: transparent; border-color: var(--c-purple-t); }
+.chip--outline.c-green  { background: transparent; border-color: var(--c-green-t); }
+.chip--outline.c-orange { background: transparent; border-color: var(--c-orange-t); }
+.chip--outline.c-pink   { background: transparent; border-color: var(--c-pink-t); }
+.chip--outline.c-teal   { background: transparent; border-color: var(--c-teal-t); }
+.chip--outline.c-red    { background: transparent; border-color: var(--c-red-t); }
+.chip--outline.c-yellow { background: transparent; border-color: var(--c-yellow-t); }
+
+/* ============ Сегмент-контрол ============ */
+.seg {
+  display: flex;
+  background: var(--card2);
+  border-radius: 11px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.seg__btn {
+  flex: 1;
+  min-height: 40px;
+  padding: 6px 4px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text2);
+  transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  position: relative;
+}
+
+/* Тап-зона сегмента ≥44px при визуальной высоте 40px */
+.seg__btn::after {
+  content: "";
+  position: absolute;
+  inset: -2px -1px;
+}
+
+.seg__btn:active { transform: scale(0.96); }
+
+.seg__btn.active {
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  .seg__btn.active { background: #636368; }
+}
+
+/* ============ Списки (iOS grouped) ============ */
+.list { display: flex; flex-direction: column; }
+
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 0;
+}
+
+.list-row + .list-row { border-top: 0.5px solid var(--sep); }
+
+/* ============ Bottom-sheet ============ */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--backdrop);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: 40;
+}
+
+.sheet-wrap.open .sheet-backdrop { opacity: 1; }
+
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 41;
+  background: var(--card);
+  border-radius: 20px 20px 0 0;
+  max-height: 88dvh;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(102%);
+  transition: transform 0.28s cubic-bezier(0.32, 0.72, 0.25, 1);
+  box-shadow: var(--shadow);
+}
+
+.sheet-wrap.open .sheet { transform: translateY(0); }
+
+.sheet__grab-zone {
+  padding: 8px 16px 4px;
+  flex-shrink: 0;
+  touch-action: none;
+}
+
+.sheet__grabber {
+  width: 38px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--ghost-border);
+  margin: 0 auto;
+}
+
+.sheet__title {
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  padding: 8px 48px 4px;
+}
+
+.sheet__close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--card2);
+  color: var(--text2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.sheet__close::after { content: ""; position: absolute; inset: -8px; }
+
+.sheet__content {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+}
+
+/* ============ Диалог подтверждения ============ */
+.dialog-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.dialog-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--backdrop);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.dialog {
+  position: relative;
+  width: min(300px, 100%);
+  background: var(--card);
+  border-radius: 16px;
+  padding: 18px 16px 12px;
+  text-align: center;
+  transform: scale(0.92);
+  opacity: 0;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  box-shadow: var(--shadow);
+}
+
+.dialog-wrap.open .dialog-backdrop { opacity: 1; }
+.dialog-wrap.open .dialog { transform: scale(1); opacity: 1; }
+
+.dialog__msg { font-size: 15px; font-weight: 600; margin-bottom: 14px; white-space: pre-line; }
+.dialog__btns { display: flex; gap: 8px; }
+.dialog__btns .btn { flex: 1; }
+
+/* ============ Тост ============ */
+#toast-root {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 70;
+}
+
+.toast {
+  background: var(--text);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  max-width: 88vw;
+  text-align: center;
+}
+
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* ============ Конфетти ============ */
+.confetti-box {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 80;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -14px;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: 0.95;
+  animation: confetti-fall linear forwards;
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(0) rotate(0deg) rotateY(0deg); }
+  100% { transform: translateY(110vh) rotate(640deg) rotateY(720deg); opacity: 0.7; }
+}
+
+/* ============ Мини-шкала недели ============ */
+.scale {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--scale-track);
+  overflow: visible;
+  margin: 4px 2px;
+}
+
+.scale__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #4f8ef7, #8b5cf6);
+  transition: width 0.4s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.scale__tick {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 14px;
+  border-radius: 1px;
+  background: var(--ghost-border);
+  transform: translateX(-1px);
+}
+
+.scale__tick.passed { background: var(--accent); }
+
+/* ============ Прогресс-бар курса ============ */
+.progress {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--scale-track);
+  overflow: hidden;
+}
+
+.progress__fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent);
+  transition: width 0.35s ease;
+}
+
+/* ============ Круглый чекбокс ============ */
+.check {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.8px solid var(--ghost-border);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+  position: relative;
+}
+
+.check::after { content: ""; position: absolute; inset: -9px; }
+.check:active { transform: scale(0.9); }
+
+.check.on {
+  background: var(--c-green-t);
+  border-color: var(--c-green-t);
+  color: #fff;
+}
+
+.check svg { width: 14px; height: 14px; }
+
+/* ============ Поля ввода ============ */
+.field {
+  background: var(--card2);
+  border-radius: 11px;
+  padding: 10px 12px;
+  font-size: 15px;
+  width: 100%;
+  min-height: 44px;
+}
+
+textarea.field { resize: none; line-height: 1.35; }
+
+.field--num { width: 64px; text-align: center; flex-shrink: 0; }
+
+/* ============ Точки палитры ============ */
+.dots { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2.5px solid transparent;
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+  position: relative;
+}
+
+.dot::after { content: ""; position: absolute; inset: -9px; }
+.dot:active { transform: scale(0.88); }
+.dot.sel { border-color: var(--text); }
+
+.dot.c-blue   { background: var(--c-blue-t); }
+.dot.c-purple { background: var(--c-purple-t); }
+.dot.c-green  { background: var(--c-green-t); }
+.dot.c-orange { background: var(--c-orange-t); }
+.dot.c-pink   { background: var(--c-pink-t); }
+.dot.c-teal   { background: var(--c-teal-t); }
+.dot.c-red    { background: var(--c-red-t); }
+.dot.c-yellow { background: var(--c-yellow-t); }

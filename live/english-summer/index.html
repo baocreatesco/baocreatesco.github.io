@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<script src="../app.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>English Summer</title>
+  <meta name="description" content="Трекер летней программы английского A1→A2: планер, очки, ранги, серия и 24 урока">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f7">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="English">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/screens.css">
+</head>
+<body>
+  <div id="app">
+    <main id="screens">
+      <section class="screen" id="screen-system" aria-label="Система"></section>
+      <section class="screen" id="screen-planner" aria-label="Планер"></section>
+      <section class="screen" id="screen-program" aria-label="Программа"></section>
+      <section class="screen" id="screen-extra" aria-label="Extra"></section>
+    </main>
+    <nav id="tabbar" aria-label="Основная навигация">
+      <button class="tab" data-tab="system" aria-label="Система">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3.2" y="3.2" width="7.2" height="7.2" rx="2.2"/>
+          <rect x="13.6" y="3.2" width="7.2" height="7.2" rx="2.2"/>
+          <rect x="3.2" y="13.6" width="7.2" height="7.2" rx="2.2"/>
+          <rect x="13.6" y="13.6" width="7.2" height="7.2" rx="2.2"/>
+        </svg>
+        <span>Система</span>
+      </button>
+      <button class="tab" data-tab="planner" aria-label="Планер">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3.2" y="5" width="17.6" height="16" rx="3"/>
+          <path d="M3.2 9.8h17.6M8 3v4M16 3v4"/>
+        </svg>
+        <span>Планер</span>
+      </button>
+      <button class="tab" data-tab="program" aria-label="Программа">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        </svg>
+        <span>Программа</span>
+      </button>
+      <button class="tab" data-tab="extra" aria-label="Extra">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="5" y="3" width="14" height="18" rx="2.4"/>
+          <path d="M9 8h6M9 12h6M9 16h4"/>
+        </svg>
+        <span>Extra</span>
+      </button>
+    </nav>
+  </div>
+  <div id="overlay-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
