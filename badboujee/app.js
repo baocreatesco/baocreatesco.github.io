@@ -56,7 +56,7 @@ function pillShow(){pill.classList.toggle('on',!seen&&box.some(Boolean))}
 new IntersectionObserver(e=>{seen=e[0].isIntersecting;pillShow()},{threshold:.35}).observe(tray);
 const LID={open:()=>getComputedStyle(pack).getPropertyValue('--a').trim()};
 function shut(on){clearTimeout(shutT);if(pack.classList.contains('shut')===on)return;const o=LID.open(),c='25.3deg';pack.classList.toggle('shut',on);$('#openit').hidden=!on;if(calm){lid.classList.toggle('over',on);return}
- const end=performance.now()+900;requestAnimationFrame(function f(n){lid.classList.toggle('over',new DOMMatrix(getComputedStyle(lid).transform).m22>0);if(n<end)requestAnimationFrame(f)});
+ const end=performance.now()+900;requestAnimationFrame(function f(n){lid.classList.toggle('over',new DOMMatrix(getComputedStyle(lid).transform).m22>0);if(n<end)requestAnimationFrame(f)});setTimeout(()=>lid.classList.toggle('over',pack.classList.contains('shut')),900);
  if(on){lid.animate([{transform:`rotateX(${o})`,easing:'cubic-bezier(.55,.05,.85,.55)'},{transform:`rotateX(${c})`,offset:.62,easing:'ease-out'},{transform:'rotateX(33deg)',offset:.78,easing:'ease-in'},{transform:`rotateX(${c})`}],{duration:760});
   setTimeout(()=>{pack.animate([{transform:'none'},{transform:'translateY(7px) scale(1.012,.985)'},{transform:'translateY(-5px)'},{transform:'none'}],{duration:380,easing:'ease-out'});const r=tray.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)for(const s of[.08,.3,.5,.7,.92])burst(r.left+r.width*s,r.top+r.height*.5,'homer',13,10,10)},470)}
  else lid.animate([{transform:`rotateX(${c})`,easing:'cubic-bezier(.3,0,.3,1)'},{transform:`rotateX(calc(${o} + 7deg))`,offset:.75,easing:'ease-in-out'},{transform:`rotateX(${o})`}],{duration:560})}
