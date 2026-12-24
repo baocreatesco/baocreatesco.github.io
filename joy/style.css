@@ -147,7 +147,9 @@ h1{font-size:var(--h1,min(6.2vw,12vh));line-height:.92}h1 span,h1 i{display:bloc
 .td .sn{border-color:var(--saffron)}
 .js #week:not(.up) .sn b,.js #week:not(.up) .sn i{transform:translateY(260%)}
 @keyframes rise{from{transform:translateY(260%)}}@keyframes crack{from{scale:0}}@keyframes hop{0%{transform:none}30%{transform:translateY(-46%) scale(.94,1.08)}58%{transform:scale(1.14,.84)}78%{transform:scale(.97,1.04)}100%{transform:none}}
-.up .sn b{animation:rise .8s calc(var(--i)*.09s) cubic-bezier(.2,1.35,.4,1) backwards}.up .sn i{animation:crack .55s calc(var(--i)*.09s + .75s) var(--spring) backwards}.hop .sn b,.hop .sn i{animation:hop .7s ease-out}
+.up .sn b{animation:rise .8s calc(var(--i)*.09s) cubic-bezier(.2,1.35,.4,1) backwards}.up .sn i{animation:crack .55s calc(var(--i)*.09s + .75s) var(--spring) backwards}/* a tab in the background hardly draws: a timer ends every entrance (see life.js) */
+#week.fin button:not(.hop) .sn b,#week.fin button:not(.hop) .sn i,.js h1.fin span:nth-child(n),.wd.fin.go2 span,.mt h2.fin span+span,.ct.fin a:not(:hover) .ic,.ng.fin.go2 #lit:not(.off){animation:none!important}
+#week .hop .sn b,#week .hop .sn i{animation:hop .7s ease-out}
 #dt{font-weight:700;font-size:clamp(18px,1.7vw,26px);margin-top:14px;min-height:1.45em}
 @keyframes flick{0%,14%{opacity:0}16%{opacity:.8}20%,44%{opacity:0}47%{opacity:.9}52%,60%{opacity:.15}64%,100%{opacity:1}}.ng.go2 #lit:not(.off){animation:flick 1.5s .2s linear backwards}
 @keyframes pop{from{scale:0;rotate:-60deg}}.ct.go2 .ic{animation:pop .6s var(--spring) backwards}.ct.go2 li:nth-child(2) .ic{animation-delay:.12s}.ct.go2 li:nth-child(3) .ic{animation-delay:.24s}
