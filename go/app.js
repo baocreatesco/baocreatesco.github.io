@@ -72,7 +72,7 @@ const TYPES = { mp4: 'video/mp4', jpg: 'image/jpeg' };
 function load(id, ext) {
   const name = `${id}.${ext}`;
   if (!files.has(name)) {
-    const job = fetch(`../${id}/film.${ext}?f1e7a7`)
+    const job = fetch(`../${id}/film.${ext}?bbba11`)
       .then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
       .then(blob => { const file = new File([blob], name, { type: TYPES[ext] }); files.set(name, file); return file; })
       .catch(error => { files.delete(name); throw error; });
@@ -103,11 +103,11 @@ async function share(id, ext, button) {
 
 /* The first screen: every place at a glance, then the reminders, the ready answers and the report */
 const bubble = value => `<div class="msg">${esc(value)}</div>`;
-const tile = p => `<button class="tile" data-do="open" data-id="${p.id}" style="--at:${p.at}" aria-label="${esc(p.name)}"><img src="../${p.id}/film-s.jpg?f1e7a7" alt=""><span class="stamp">${icon('ok')}</span></button>`;
+const tile = p => `<button class="tile" data-do="open" data-id="${p.id}" style="--at:${p.at}" aria-label="${esc(p.name)}"><img src="../${p.id}/film-s.jpg?bbba11" alt=""><span class="stamp">${icon('ok')}</span></button>`;
 const reminder = r => `<button class="row" data-do="open" data-id="${r.id}"><b>${esc(r.name)}</b><span>${esc(r.tel)}</span>${icon('ok')}</button>`;
 const answer = r => `<div class="answer"><b>${esc(r.k)}</b>${bubble(r.t)}<div class="more"><button data-do="copy" data-text="${esc(r.t)}" data-note="Ответ скопирован">${icon('copy')}Скопировать</button></div></div>`;
 const card = p => `<div class="card" data-id="${p.id}">${isNew(p)
-  ? `<video muted loop playsinline preload="none" poster="../${p.id}/film-s.jpg?f1e7a7" aria-label="Видео: ${esc(p.name)}"></video>`
+  ? `<video muted loop playsinline preload="none" poster="../${p.id}/film-s.jpg?bbba11" aria-label="Видео: ${esc(p.name)}"></video>`
   : `<div class="chat"><i>${esc(p.name[0])}</i><b>${esc(p.name)}</b>${bubble(p.text)}</div>`}<span class="stamp">${icon('ok')}</span></div>`;
 
 function render() {
@@ -183,7 +183,7 @@ function select(i) {
   cards.forEach((c, n) => { c.classList.toggle('on', n === i); if (n !== i) $('video', c)?.pause(); });
   const video = $('video', cards[i]);
   if (video) {
-    video.poster = `../${p.id}/film.jpg?f1e7a7`;
+    video.poster = `../${p.id}/film.jpg?bbba11`;
     Promise.resolve(load(p.id, 'mp4')).then(file => {
       video.src ||= URL.createObjectURL(file);
       if (at === i) video.play().catch(() => { /* low power mode: the poster stays */ });
@@ -326,7 +326,7 @@ $('#dlg').addEventListener('click', e => { if (e.target.id === 'dlg') e.target.c
 const bytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 try {
   const key = await crypto.subtle.importKey('raw', bytes(location.hash.slice(1)), 'AES-GCM', false, ['decrypt']);
-  const box = await fetch('data.json?f1e7a7').then(r => r.json());
+  const box = await fetch('data.json?bbba11').then(r => r.json());
   data = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(box.iv) }, key, bytes(box.data))));
   try { sent = JSON.parse(localStorage.getItem(store())) || {}; } catch { /* as in save() */ }
   items = [...data.places, ...data.remind];
