@@ -1,5 +1,6 @@
-// Counts how many times a page was opened: which page and by which link (?s=mail), nothing about the person.
+// Counts how many times a page was opened: which page and by which link, nothing about the person.
 //   <script src="/eye.js" defer></script>
+// The link tells how the person came: ?s=mail, ?s=sms, ?s=ig, or ?hi=mail on the pages that greet their owner.
 // works on any page of this site. The name of the page is its folder: /puppercuts/ is "puppercuts", the portfolio
 // is "portfolio". The numbers are on a private page, only the owner of the site can open it.
 //
@@ -13,7 +14,7 @@
   const set = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* storage blocked: the page counts again next time */ } };
 
   const q = new URLSearchParams(location.search);
-  const tag = (q.get('s') || (q.has('hi') ? 'hi' : '')).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 24);
+  const tag = (q.get('s') || q.get('hi') || (q.has('hi') ? 'hi' : '')).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 24);
   const folder = location.pathname.split('/').filter((x) => x && !/\.html$/.test(x))[0];
   const here = !folder || folder === 'ru' ? 'portfolio' : folder.toLowerCase();
   const robot = navigator.webdriver || /bot|crawl|spider|headless|lighthouse|preview|facebookexternalhit|embed/i.test(navigator.userAgent);
