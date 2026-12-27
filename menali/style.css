@@ -125,6 +125,8 @@ h1,h2,h3,h4{font-family:var(--head),serif;font-weight:var(--headw,900);letter-sp
 .end{background:var(--endbg,var(--brand));color:var(--endink,var(--on-brand));padding:64px 20px calc(40px + env(safe-area-inset-bottom))}
 .end h2{font-size:calc(clamp(40px,13.5vw,72px)*var(--hs,1));max-width:9em}.end p{margin-top:18px;font-size:18px;max-width:27em}.end .e-by{font-weight:700}.end a{display:inline-block;text-underline-offset:.22em;text-decoration-thickness:2px;text-decoration-color:var(--endline,currentColor);padding:10px 0;font-weight:500}
 .end small{display:block;margin-top:46px;font-size:14px;line-height:1.45;max-width:36em}
+.o-cat.shut li{opacity:.5;cursor:default}.o-cat.shut .o-add{display:none}.o-cat.shut .o-sub{opacity:1;font-weight:700}
+.d-cl{position:absolute;display:block;max-width:none}.d-sign.cl>svg{opacity:0}
 @media (min-width:1101px),(min-width:560px) and (min-aspect-ratio:1001/1000){.hero{min-height:340px;--dw:min(40vw,calc(82.5svh/var(--lrw)));--cx:calc(100vw - (1 - var(--fx))*var(--pw));--slot:min(86svh,calc(100svh - var(--prw)*.109 - max(46px,calc(var(--prw)*.112)) - 12px));--prw:calc(var(--dw)*.86);--cy:calc(var(--slot) - var(--dw)*var(--sitw,.70))}
 .ph{-webkit-mask-image:linear-gradient(90deg,#0000 var(--w0,0%),#000 var(--w1,46%));mask-image:linear-gradient(90deg,#0000 var(--w0,0%),#000 var(--w1,46%))}
 .logo{left:5vw;top:5.4svh;width:min(15vw,24svh,210px)}
