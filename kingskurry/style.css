@@ -176,3 +176,4 @@ h1,h2,h3,h4{font-family:var(--head),serif;font-weight:var(--headw,900);letter-sp
 @media(max-width:559px) and (max-height:760px){.logo{width:112px;top:10px}.say{top:70px}.hero{--tx:calc(130px + 60px*var(--hs))}}
 @media(min-width:560px) and (max-aspect-ratio:1001/1000) and (max-width:1100px){.logo{width:200px}.say{top:146px}.hero{--tx:calc(210px + 186px*var(--hs))}}
 @media(min-width:1101px),(min-width:560px) and (min-aspect-ratio:1001/1000){.hero{--dw:min(22vw,calc(82.5svh/var(--lrw)))}.logo{width:min(17vw,30svh,240px);top:5.4svh}.say{top:auto}.end h2{max-width:none}}
+.d-say h2{text-wrap:balance}
