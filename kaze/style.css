@@ -6,6 +6,7 @@ img,svg,canvas{display:block;max-width:none}
 button,input{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
 ul{list-style:none;padding:0}fieldset{border:0;padding:0;min-width:0}legend{padding:0}
 a{color:inherit}
+p{text-wrap:pretty}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 h1,h2,h3,h4{font-family:var(--head),serif;font-weight:var(--headw,900);letter-spacing:var(--track,-.02em);line-height:.95}
@@ -179,3 +180,4 @@ h1,h2,h3,h4{font-family:var(--head),serif;font-weight:var(--headw,900);letter-sp
 @media(max-width:559px) and (max-height:760px){.logo{left:auto;right:18px;width:88px;top:16px}.say{top:14px}.say h1{font-size:36px;white-space:normal}.say h1 span{display:block}.say p{max-width:min(20em,calc(100vw - 40px));margin-top:10px}.hero{--tx:158px}}
 @media(min-width:560px) and (max-aspect-ratio:1001/1000) and (max-width:1100px){.logo{left:auto;right:44px;width:176px;top:40px}.say{top:38px}.say p{max-width:26em}.hero{--tx:calc(140px + 186px*var(--hs))}}
 @media(min-width:1101px),(min-width:560px) and (min-aspect-ratio:1001/1000){.logo{width:min(11.5vw,20svh,170px);top:4.6svh}.say{top:auto}.say h1{font-size:min(6.6vw,15svh)}.hero{--dw:min(34vw,calc(82.5svh/var(--lrw)))}}
+@media(max-width:340px){.till h2{font-size:9vw}.end h2{font-size:9.4vw}}
