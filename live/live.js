@@ -19,6 +19,7 @@
     timer = setTimeout(() => toast.classList.remove('on'), 2600);
   };
   const LEADS = [
+    [/baocreates/, 'Вы уже здесь, в портфолио', 'You are already here, in the portfolio'],
     [/^tel:/, 'На настоящем сайте кнопка звонит в заведение', 'On the real site this button calls the place'],
     [/^(mailto|sms):|wa\.me|ig\.me|instagram|facebook/, 'На настоящем сайте здесь откроется чат или профиль', 'On the real site this opens a chat or a profile'],
     [/maps|google/, 'На настоящем сайте здесь откроется карта', 'On the real site this opens the map'],
@@ -26,19 +27,27 @@
   ];
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href]');
-    if (!a || a.getAttribute('href').startsWith('#')) return;
+    if (!a || a.getAttribute('href').startsWith('#') || a.hasAttribute('download')) return;
     e.preventDefault();
     say(LEADS.find(([re]) => re.test(a.getAttribute('href')))[ru ? 1 : 2]);
   }, true);
+  // a link to a place on the same page must not make a step in the history: "back" closes the work, not the step
+  if (framed) document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented) return;
+    e.preventDefault();
+    location.replace(a.getAttribute('href'));
+  });
   document.addEventListener('submit', (e) => { e.preventDefault(); if (e.target.action && !e.target.action.startsWith(location.origin)) say(LEADS[3][ru ? 1 : 2]); }, true);
   window.open = (url = '') => { say(LEADS.find(([re]) => re.test(url || '.'))[ru ? 1 : 2]); return null; };
 
   // the label on the thing to try, until the visitor touches it or scrolls away
   const ask = document.currentScript.dataset;
-  const target = framed && ask.at && document.querySelector(ask.at);
+  const words = ru ? ask.ru : ask.en;
+  const target = framed && ask.at && words && document.querySelector(ask.at);
   if (target) {
     const label = Object.assign(document.createElement('div'), { className: 'live-ask' });
-    label.append(document.createElement('i'), ru ? ask.ru : ask.en);
+    label.append(document.createElement('i'), words);
     let shown = false;
     const place = () => {
       const r = target.getBoundingClientRect();
