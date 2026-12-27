@@ -91,7 +91,7 @@ dialog form, dialog .in { display: grid; gap: 14px; }
   .wall { padding-inline: max(var(--side), calc(50vw - 460px)); }
   .tiles { grid-auto-rows: minmax(170px, 1fr); }
   .place { flex-direction: row; align-items: center; justify-content: center; gap: 48px; padding: 0 32px; }
-  .film { flex: 0 0 auto; height: min(92svh, 860px); width: auto; aspect-ratio: 9 / 16; }
+  .film { flex: 0 0 auto; height: min(92svh, 860px); width: auto; aspect-ratio: 9 / 16; border-radius: 36px; }
   .film::after { content: none; }
   .body { flex: 0 1 440px; padding: 24px 0; }
 }

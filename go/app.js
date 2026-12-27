@@ -192,7 +192,7 @@ $('#dlg').addEventListener('click', e => { if (e.target.id === 'dlg') e.target.c
 const bytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 try {
   const key = await crypto.subtle.importKey('raw', bytes(location.hash.slice(1)), 'AES-GCM', false, ['decrypt']);
-  const box = await fetch('data.json?a8655e').then(r => r.json());
+  const box = await fetch('data.json?6e75d2').then(r => r.json());
   data = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(box.iv) }, key, bytes(box.data))));
   render();
 } catch (error) {
