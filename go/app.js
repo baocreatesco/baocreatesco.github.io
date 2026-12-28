@@ -73,7 +73,7 @@ const TYPES = { mp4: 'video/mp4', jpg: 'image/jpeg' };
 function load(id, ext) {
   const name = `${id}.${ext}`;
   if (!files.has(name)) {
-    const job = fetch(`../${id}/film.${ext}?bdfc95`)
+    const job = fetch(`../${id}/film.${ext}?5867d2`)
       .then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
       .then(blob => { const file = new File([blob], name, { type: TYPES[ext] }); files.set(name, file); return file; })
       .catch(error => { files.delete(name); throw error; });
@@ -104,9 +104,9 @@ async function share(id, ext, button) {
 
 /* The first screen: the new places at a glance, then the reminders, the ready answers and the report */
 const bubble = value => `<div class="msg">${esc(value)}</div>`;
-const tile = p => `<button class="tile" data-do="open" data-id="${p.id}" style="--at:${p.at}" aria-label="${esc(p.name)}"><img src="../${p.id}/film-s.jpg?bdfc95" alt=""><span class="stamp">${icon('ok')}</span></button>`;
+const tile = p => `<button class="tile" data-do="open" data-id="${p.id}" style="--at:${p.at}" aria-label="${esc(p.name)}"><img src="../${p.id}/film-s.jpg?5867d2" alt=""><span class="stamp">${icon('ok')}</span></button>`;
 const answer = r => `<div class="answer"><b>${esc(r.k)}</b>${bubble(r.t)}<div class="more"><button data-do="copy" data-text="${esc(r.t)}" data-note="Ответ скопирован">${icon('copy')}Скопировать</button></div></div>`;
-const card = p => `<div class="card" data-id="${p.id}"><video muted loop playsinline preload="none" poster="../${p.id}/film-s.jpg?bdfc95" aria-label="Видео: ${esc(p.name)}"></video><span class="stamp">${icon('ok')}</span></div>`;
+const card = p => `<div class="card" data-id="${p.id}"><video muted loop playsinline preload="none" poster="../${p.id}/film-s.jpg?5867d2" aria-label="Видео: ${esc(p.name)}"></video><span class="stamp">${icon('ok')}</span></div>`;
 
 function render() {
   const old = items.filter(p => !isNew(p));
@@ -115,9 +115,9 @@ function render() {
     <div class="tiles">${items.filter(isNew).map(tile).join('')}</div>
     <button class="btn"></button>
     <div class="more"><button data-do="try">Попробовать на себе</button></div></section>
-  ${old.length ? `<section class="rest"><h2>Напоминания</h2><p>Эти места уже получали превью и не ответили. Теперь пишем другим способом: SMS или Facebook. Большая кнопка перейдёт к ним сама, после новых мест.</p><div class="tiles">${old.map(tile).join('')}</div></section>` : ''}
+  ${old.length ? `<section class="rest"><h2>Напоминания</h2><p>Эти места уже получали превью и не ответили. Теперь пишем в SMS. Большая кнопка перейдёт к ним сама, после новых мест.</p><div class="tiles">${old.map(tile).join('')}</div></section>` : ''}
   <section class="rest"><h2>Если ответили</h2><p>Скинь мне ответ в чат или скопируй готовый. Кто написал STOP, тому больше не пишем.</p>${data.reply.map(answer).join('')}</section>
-  <section class="rest foot"><h2>Закончил?</h2><p>Скопируй отчёт и вставь в чат, я запишу, кому ушло. Письма и Instagram отправляю я.</p><button class="btn" data-do="report">${icon('copy')}<span>Скопировать отчёт</span></button></section>
+  <section class="rest foot"><h2>Закончил?</h2><p>Скопируй отчёт и вставь в чат, я запишу, кому ушло. Письма, Instagram и Facebook отправляю я.</p><button class="btn" data-do="report">${icon('copy')}<span>Скопировать отчёт</span></button></section>
   <section class="run" hidden aria-label="Отправка">
     <header><button data-do="home" aria-label="Ко всем местам">${icon('wall')}</button><div class="bars"></div><span class="count"></span></header>
     <div class="reel">${items.map(card).join('')}</div>
@@ -182,7 +182,7 @@ function select(i) {
   edge(p.bg);
   cards.forEach((c, n) => { c.classList.toggle('on', n === i); if (n !== i) $('video', c).pause(); });
   const video = $('video', cards[i]);
-  video.poster = `../${p.id}/film.jpg?bdfc95`;
+  video.poster = `../${p.id}/film.jpg?5867d2`;
   Promise.resolve(load(p.id, 'mp4')).then(file => {
     video.src ||= URL.createObjectURL(file);
     if (at === i) video.play().catch(() => { /* low power mode: the poster stays */ });
@@ -280,7 +280,8 @@ function after(p) {
 function report() {
   const line = p => `${p.name}: ${[['t', p.ch === 'wa' ? 'WhatsApp' : 'SMS'], ['f', 'Facebook'], ['v', 'видео'], ['p', 'картинка']].filter(([k]) => sent[p.id]?.[k] === true).map(([, w]) => w).join(', ') || 'нет'}`;
   const list = of => items.filter(of).map(line).join('\n');
-  return `Отправил:\n${list(isNew)}\n\nНапоминания:\n${list(p => !isNew(p))}`;
+  const earlier = Object.keys(data.moved || {}).filter(id => sent[id]?.f === true).map(id => data.moved[id]); // written on Facebook before that moved to the computer
+  return `Отправил:\n${list(isNew)}\n\nНапоминания:\n${list(p => !isNew(p))}${earlier.length ? `\n\nFacebook: ${earlier.join(', ')}` : ''}`;
 }
 
 const actions = {
@@ -335,7 +336,7 @@ $('#dlg').addEventListener('click', e => { if (e.target.id === 'dlg') e.target.c
 const bytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 try {
   const key = await crypto.subtle.importKey('raw', bytes(location.hash.slice(1)), 'AES-GCM', false, ['decrypt']);
-  const box = await fetch('data.json?bdfc95').then(r => r.json());
+  const box = await fetch('data.json?5867d2').then(r => r.json());
   data = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(box.iv) }, key, bytes(box.data))));
   try { sent = JSON.parse(localStorage.getItem(store())) || {}; } catch { /* as in save() */ }
   items = data.places;
